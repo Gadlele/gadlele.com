@@ -51,7 +51,7 @@
   <div>
     <nav id="nav" aria-label="Projects">
       <a href="1001tracker/" data-shape="1001" data-color="#e0283f"><span class="n">01</span><span class="t">1001 Tracker</span><span class="d">an app for the 1001 films to see</span></a>
-      <a href="https://gadlele.github.io/" data-shape="fm" data-color="#6ff2d0"><span class="n">02</span><span class="t">FM-1 instruments</span><span class="d">free firmware for a little synth</span></a>
+      <a href="https://gadlele.github.io/" data-shape="fm" data-color="#6ff2d0"><span class="n">02</span><span class="t">FM-1 instruments</span><span class="d">free firmware for the M-VAVE FM-1</span></a>
       <a href="kollab/" data-shape="kollab" data-color="#ffb84d"><span class="n">03</span><span class="t">Kollab</span><span class="d">a phone app for the EP-133 K.O. II, coming soon</span></a>
     </nav>
     <p class="hint">move the mouse through the dots</p>
@@ -114,16 +114,23 @@
     };
     if (kind === 'name') text('gadlele', 0.42);
     if (kind === '1001') text('1001', 0.62);
-    if (kind === 'fm') { // a frequency-modulated wave
-      g.lineWidth = size * 0.07;
-      g.beginPath();
-      const w = Math.min(size * 1.15, W * 0.86), a = size * 0.26;
-      for (let i = 0; i <= 400; i++) {
-        const u = i / 400, x = cx - w / 2 + u * w;
-        const y = cy + a * Math.sin(u * Math.PI * 5 + 2.2 * Math.sin(u * Math.PI * 3));
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      }
+    if (kind === 'fm') { // the M-VAVE FM-1, drawn from its real proportions (1600 x 1013)
+      const w = Math.min(size * 1.05, W * 0.9), k = w / 1600, ox = cx - w / 2, oy = cy - 1013 * k / 2;
+      const X = x => ox + x * k, Y = y => oy + y * k;
+      const rr = (x1, y1, x2, y2, r, fill) => { g.beginPath(); g.roundRect(X(x1), Y(y1), (x2 - x1) * k, (y2 - y1) * k, r * k); fill ? g.fill() : g.stroke(); };
+      const dot = (x, y, r) => { g.beginPath(); g.arc(X(x), Y(y), r * k, 0, Math.PI * 2); g.fill(); };
+      g.lineWidth = Math.max(3, 26 * k);
+      rr(18, 18, 1582, 990, 90);                                         // body
+      [[177, 170], [350, 170], [177, 335], [350, 335], [972, 170], [1137, 170], [1301, 170], [1465, 170]].forEach(([x, y]) => dot(x, y, 42)); // knobs
+      rr(105, 418, 250, 472, 14, true); rr(279, 418, 423, 472, 14, true); // OCT- OCT+
+      g.lineWidth = Math.max(3, 24 * k);
+      rr(485, 92, 865, 476, 34);                                         // screen
+      g.lineWidth = Math.max(3, 30 * k); g.beginPath();                  // an FM wave on the screen
+      for (let i = 0; i <= 120; i++) { const u = i / 120, x = 530 + u * 290, y = 284 + 95 * Math.sin(u * Math.PI * 4 + 1.6 * Math.sin(u * Math.PI * 2)); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); }
       g.stroke();
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) rr(932 + c * 99.5, 290 + r * 98, 1012 + c * 99.5, 360 + r * 98, 12, true); // page buttons
+      [177, 266, 355, 533, 622, 800, 889, 978, 1156, 1245, 1423].forEach(x => rr(x - 26, 560, x + 26, 712, 26, true)); // upper keys
+      for (let i = 0; i < 16; i++) { const x = 132 + i * 89.1; rr(x - 26, 760, x + 26, 914, 26, true); } // lower keys
     }
     if (kind === 'kollab') { // a phone talking to a 12-pad sampler
       const u = Math.min(size, W * 0.86 / 1.15);

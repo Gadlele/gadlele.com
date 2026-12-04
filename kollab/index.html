@@ -3,11 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kollab</title>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+<title>KOllab – a toolbox for the EP-133 K.O. II</title>
+<meta name="description" content="KOllab: a phone app for the Teenage Engineering EP-133 K.O. II. Live controls, a sample lab and a direct USB-C connection. Coming soon to Android and iPhone.">
+<meta name="theme-color" content="#1d1e20">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d1e20; --ink: #2c2d30; --surface: #f2f2f0; --gray: #c8c9cb; --mid: #8e8f92;
+    --text: #1d1e20; --muted: #4a4c50; --on-dark: #f2f2f0; --muted-dark: #a9abb0;
+    --orange: #ff5f1f;
+    --sans: "Space Grotesk", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--on-dark); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .mono { font-family: var(--mono); }
+
+  /* Top bar */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+         padding: 18px clamp(18px, 3.4vw, 44px); font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+         color: var(--muted-dark); mix-blend-mode: difference; }
+  .top a { text-decoration: none; color: #e6e6e6; }
+
+  /* Hero */
+  .hero { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px;
+          padding: 120px clamp(18px, 6vw, 96px) 80px; position: relative; overflow: hidden; }
+  .hero .icon { width: 84px; height: 84px; display: block; }
+  .hero h1 { margin: 0; font: 700 clamp(64px, 14vw, 200px)/.86 var(--sans); letter-spacing: -.055em; }
+  .hero h1 b { color: var(--orange); font-weight: 700; }
+  .hero p { margin: 0; max-width: 520px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted-dark); }
+  .hero p strong { color: var(--on-dark); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid #45474b; color: var(--muted-dark); }
+  .tag.hot { border-color: var(--orange); color: var(--orange); }
+  .scroll { position: absolute; left: clamp(18px, 6vw, 96px); bottom: 32px; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted-dark); display: flex; gap: 10px; align-items: center; }
+  .scroll i { width: 10px; height: 10px; background: var(--orange); animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* pad grid in the hero background */
+  .hero-pads { position: absolute; right: clamp(-60px, 4vw, 80px); top: 50%; transform: translateY(-50%);
+               display: grid; grid-template-columns: repeat(3, var(--p)); gap: calc(var(--p) * .3); --p: clamp(60px, 9vw, 130px); opacity: .9; z-index: -0; }
+  .hero-pads span { width: var(--p); height: var(--p); background: #2a2b2e; transition: background .15s; }
+  .hero-pads span.lit { background: var(--orange); }
+  .hero-pads span.soft { background: #3b3c40; }
+  .hero > *:not(.hero-pads):not(.scroll) { position: relative; z-index: 1; }
+  .hero .scroll { z-index: 1; }
+
+  /* The carousel: pages slide in from the right and pile up on top of each other */
+  .deck { position: relative; height: calc(var(--n) * 100vh); }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .card {
+    position: absolute; top: 50%; left: 50%; width: min(1040px, 88vw); height: min(640px, 76svh);
+    margin: 0; transform-origin: 0% 50%; will-change: transform;
+    display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden;
+    box-shadow: -30px 0 60px -30px rgba(0,0,0,.65);
+  }
+  .card .txt { padding: clamp(22px, 3.6vw, 52px); display: flex; flex-direction: column; min-width: 0; }
+  .card .num { font: 700 12px/1 var(--mono); letter-spacing: .1em; display: flex; justify-content: space-between; }
+  .card h2 { font: 700 clamp(40px, 6vw, 84px)/.9 var(--sans); letter-spacing: -.045em; margin: auto 0 18px; }
+  .card .lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; margin: 0 0 18px; font-weight: 500; }
+  .card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .card li { font: 400 11px/1 var(--mono); letter-spacing: .04em; padding: 7px 8px; border: 1px solid currentColor; opacity: .75; }
+  .card .art { position: relative; overflow: hidden; display: grid; place-items: center; }
+
+  .c-live { background: var(--surface); color: var(--text); }
+  .c-live .art { background: var(--gray); }
+  .c-lab { background: var(--orange); color: #1d1e20; }
+  .c-lab .art { background: #1d1e20; }
+  .c-dev { background: var(--ink); color: var(--on-dark); }
+  .c-dev .art { background: #232427; }
+  .c-next { background: var(--gray); color: var(--text); }
+  .c-next .art { background: var(--surface); }
+
+  /* art: Live controls */
+  .ctl { display: grid; grid-template-columns: repeat(4, 54px); grid-auto-rows: 54px; gap: 10px; }
+  .ctl .pad { background: var(--surface); border: 2px solid #1d1e20; }
+  .ctl .pad.on { background: var(--orange); }
+  .ctl .knob { border-radius: 50%; background: #1d1e20; position: relative; }
+  .ctl .knob::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 16px; margin-left: -1.5px; background: var(--surface); transform-origin: 50% 21px; transform: rotate(var(--a, 0deg)); }
+  .ctl .slider { grid-row: span 2; background: #1d1e20; position: relative; }
+  .ctl .slider::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: var(--v, 40%); height: 12px; background: var(--orange); }
+  .ctl .xy { grid-column: span 2; grid-row: span 2; background: #1d1e20; position: relative;
+             background-image: linear-gradient(#36373b 1px, transparent 1px), linear-gradient(90deg, #36373b 1px, transparent 1px); background-size: 16px 16px; }
+  .ctl .xy::after { content: ""; position: absolute; width: 14px; height: 14px; background: var(--orange); left: var(--x, 60%); top: var(--y, 30%); transform: translate(-50%, -50%); }
+
+  /* art: waveform */
+  .wave { width: 86%; height: 60%; }
+  .wave .sel { fill: rgba(255,95,31,.22); }
+  .wave .h { fill: var(--orange); }
+  .wave .bar { fill: #f2f2f0; }
+  .wave .bar.in { fill: var(--orange); }
+  .meta-line { position: absolute; left: 7%; right: 7%; bottom: 7%; display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); color: #a9abb0; }
+
+  /* art: device console */
+  .console { width: 84%; font: 400 12px/1.7 var(--mono); color: #a9abb0; }
+  .console .st { display: flex; justify-content: space-between; color: var(--on-dark); padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #3b3c40; }
+  .console .st b { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+  .console .st b::before { content: ""; width: 10px; height: 10px; background: #2f9e5b; }
+  .console .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+  .console .ln.in { opacity: 1; transform: none; }
+  .console .ln em { font-style: normal; color: var(--orange); }
+
+  /* art: next, samples flying between phone and pads */
+  .xfer { display: flex; align-items: center; gap: clamp(14px, 3vw, 30px); }
+  .xfer .phone { width: 70px; height: 128px; border: 3px solid #1d1e20; display: grid; place-items: center; }
+  .xfer .phone span { width: 34px; height: 6px; background: #1d1e20; box-shadow: 0 12px 0 #8e8f92, 0 24px 0 #8e8f92, 0 -12px 0 var(--orange); }
+  .xfer .flow { display: flex; gap: 8px; }
+  .xfer .flow i { width: 10px; height: 10px; background: var(--orange); animation: flow 1.4s infinite; }
+  .xfer .flow i:nth-child(2) { animation-delay: .2s; } .xfer .flow i:nth-child(3) { animation-delay: .4s; }
+  @keyframes flow { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+  .xfer .pads { display: grid; grid-template-columns: repeat(3, 26px); gap: 7px; }
+  .xfer .pads span { height: 26px; background: #1d1e20; }
+  .xfer .pads span.fill { background: var(--orange); }
+
+  /* progress */
+  .progress { position: absolute; left: 50%; bottom: clamp(14px, 3svh, 30px); transform: translateX(-50%); display: flex; gap: 22px; z-index: 20;
+              font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-dark); }
+  .progress span { display: flex; align-items: center; gap: 8px; transition: color .3s; }
+  .progress span::before { content: ""; width: 8px; height: 8px; background: #45474b; transition: background .3s; }
+  .progress span.on { color: var(--on-dark); }
+  .progress span.on::before { background: var(--orange); }
+
+  /* End */
+  .end { min-height: 80vh; display: grid; align-content: center; gap: 26px; padding: 100px clamp(18px, 6vw, 96px); }
+  .end h2 { margin: 0; font: 700 clamp(44px, 8vw, 120px)/.9 var(--sans); letter-spacing: -.05em; }
+  .end h2 span { color: var(--orange); }
+  .end p { margin: 0; max-width: 560px; color: var(--muted-dark); font-size: 18px; }
+  .btn { justify-self: start; display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: #1d1e20; text-decoration: none;
+         font: 700 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 16px 20px; transition: background .2s; }
+  .btn:hover { background: var(--on-dark); }
+  footer { padding: 26px clamp(18px, 6vw, 96px) 40px; border-top: 1px solid #333438; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between;
+           font: 400 12px/1.6 var(--mono); color: var(--muted-dark); }
+  footer a { text-decoration: none; } footer a:hover { color: var(--on-dark); }
+
+  @media (max-width: 760px) {
+    .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: min(680px, 80svh); width: 90vw; }
+    .card h2 { margin-top: 26px; }
+    .card .lead { font-size: 16px; }
+    .card .art { min-height: 0; }
+    .ctl { grid-template-columns: repeat(4, 40px); grid-auto-rows: 40px; gap: 8px; }
+    .console { font-size: 11px; }
+    .hero-pads { opacity: .35; }
+    .progress { gap: 12px; }
+    .progress span { font-size: 0; gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .deck { height: auto !important; }
+    .stage { position: static; height: auto; overflow: visible; display: grid; gap: 24px; justify-items: center; padding: 40px 0; }
+    .card { position: relative; top: auto; left: auto; transform: none !important; }
+    .progress { display: none; }
+    .console .ln { opacity: 1; transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 <body>
-<main><h1>Kollab</h1><p>Coming soon.</p></main>
+<header class="top">
+  <a href="../">← Gadlele</a>
+  <a href="mailto:hello@gadlele.com">hello@gadlele.com</a>
+</header>
+
+<section class="hero">
+  <div class="hero-pads" id="heroPads" aria-hidden="true"></div>
+  <img class="icon" src="assets/icon.png" alt="" width="84" height="84">
+  <h1>K<b>O</b>llab</h1>
+  <p><strong>A toolbox for the EP-133 K.O. II</strong>, on your phone. Plug in with a USB-C cable and play it, shape your samples, talk to it.</p>
+  <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span></div>
+  <div class="scroll"><i aria-hidden="true"></i>Scroll</div>
+</section>
+
+<section class="deck" id="deck" style="--n: 4" aria-label="What KOllab does">
+  <div class="stage">
+    <article class="card c-live">
+      <div class="txt">
+        <div class="num"><span>01 / 04</span><span>LIVE</span></div>
+        <h2>Your controller.</h2>
+        <p class="lead">Pads, knobs, sliders, keys and an XY pad, laid out the way you play. Every control sends the note or CC you choose.</p>
+        <ul><li>channel · range · curve</li><li>colours and sizes</li><li>many pages</li><li>saved layouts</li><li>K.O. II presets</li><li>live lock · haptics</li></ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="ctl" id="ctl">
+          <div class="pad on"></div><div class="pad"></div><div class="knob" style="--a:-40deg"></div><div class="knob" style="--a:70deg"></div>
+          <div class="pad"></div><div class="pad on"></div><div class="slider" style="--v:62%"></div><div class="slider" style="--v:24%"></div>
+          <div class="xy"></div>
+          <div class="pad"></div><div class="pad"></div><div class="knob" style="--a:10deg"></div><div class="pad"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card c-lab">
+      <div class="txt">
+        <div class="num"><span>02 / 04</span><span>LAB</span></div>
+        <h2>Samples, ready to go.</h2>
+        <p class="lead">Open any WAV and it is converted on the spot to 46.875 kHz / 16 bit, the K.O. II's own format. Then cut it into shape.</p>
+        <ul><li>trim · fade</li><li>normalise · gain</li><li>reverse</li><li>tape pitch</li><li>remove silence</li><li>zero-crossing snap</li><li>undo · redo</li><li>memory estimate</li></ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg class="wave" id="wave" viewBox="0 0 400 160" preserveAspectRatio="none"></svg>
+        <div class="meta-line"><span>kick_02.wav</span><span>46.875 kHz · 16 bit · mono</span></div>
+      </div>
+    </article>
+
+    <article class="card c-dev">
+      <div class="txt">
+        <div class="num"><span>03 / 04</span><span>DEVICE</span></div>
+        <h2>Plug in. That's it.</h2>
+        <p class="lead">KOllab finds the EP-133 on its own as soon as the cable goes in. A console shows every MIDI and SysEx message, and can export it.</p>
+        <ul><li>USB-C MIDI</li><li>auto connect</li><li>MIDI / SysEx log</li><li>light · dark</li><li>English · Italian</li></ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="console" id="console">
+          <div class="st"><span>EP-133</span><b>connected</b></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card c-next">
+      <div class="txt">
+        <div class="num"><span>04 / 04</span><span>NEXT</span></div>
+        <h2>Talking to the K.O. II.</h2>
+        <p class="lead">What comes next: reading what is on the K.O. II, sending samples from the Lab straight into its memory, backups and projects.</p>
+        <ul><li>sample list</li><li>send · download</li><li>backup · restore</li><li>projects</li><li>in the works</li></ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="xfer">
+          <div class="phone"><span></span></div>
+          <div class="flow"><i></i><i></i><i></i></div>
+          <div class="pads" id="xpads"></div>
+        </div>
+      </div>
+    </article>
+
+    <nav class="progress" id="progress" aria-hidden="true"><span>Live</span><span>Lab</span><span>Device</span><span>Next</span></nav>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Coming soon<span>.</span></h2>
+  <p>KOllab is being finished for Android and iPhone. Want to know when it is out, or have an idea for it? Write to me.</p>
+  <a class="btn" href="mailto:hello@gadlele.com?subject=KOllab">Write to me <span aria-hidden="true">↗</span></a>
+</section>
+
+<footer>
+  <span>KOllab is an independent project, not affiliated with Teenage Engineering. EP-133 and K.O. II are theirs.</span>
+  <a href="../">gadlele.com</a>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero: a 3 x 4 pad grid that lights up in a pattern
+  const hp = document.getElementById('heroPads');
+  for (let i = 0; i < 12; i++) hp.appendChild(document.createElement('span'));
+  const hpads = [...hp.children];
+  hpads.slice(9).forEach(s => s.classList.add('soft'));
+  hpads[0].classList.add('lit');
+  if (!reduce) {
+    const seq = [0, 4, 8, 4, 2, 4, 6, 4, 1, 7, 3, 5];
+    let k = 0;
+    setInterval(() => { hpads.forEach(s => s.classList.remove('lit')); hpads[seq[k++ % seq.length]].classList.add('lit'); }, 260);
+  }
+
+  // Lab: waveform with a selection and handles
+  const wave = document.getElementById('wave');
+  const N = 80; let bars = '';
+  for (let i = 0; i < N; i++) {
+    const u = i / N, env = Math.exp(-u * 3.2) * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .37)));
+    const h = Math.max(3, env * 150), x = i * 5 + 1;
+    bars += `<rect class="bar${i >= 8 && i < 46 ? ' in' : ''}" x="${x}" y="${80 - h / 2}" width="3" height="${h}"/>`;
+  }
+  wave.innerHTML = `<rect class="sel" x="40" y="0" width="190" height="160"/>${bars}<rect class="h" x="38" y="0" width="4" height="160"/><rect class="h" x="228" y="0" width="4" height="160"/>`;
+
+  // Next: pads filling up
+  const xp = document.getElementById('xpads');
+  for (let i = 0; i < 12; i++) xp.appendChild(document.createElement('span'));
+  const xps = [...xp.children];
+  if (!reduce) { let f = 0; setInterval(() => { f = (f + 1) % 13; xps.forEach((s, i) => s.classList.toggle('fill', i < f)); }, 450); }
+  else xps.slice(0, 5).forEach(s => s.classList.add('fill'));
+
+  // Device: console lines
+  const con = document.getElementById('console');
+  const lines = [
+    'IN  <em>NOTE ON</em>  ch 1  36  vel 112', 'IN  NOTE OFF ch 1  36', 'OUT <em>CC</em> 74 ch 1  → 88', 'OUT CC 71 ch 1  → 40',
+    'IN  <em>SYSEX</em> F0 00 20 76 33 40 …', 'IN  CLOCK  24 ppq', 'OUT <em>NOTE ON</em>  ch 1  40  vel 96', 'OUT NOTE OFF ch 1  40',
+  ];
+  const lineEls = lines.map(t => { const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = t; con.appendChild(d); return d; });
+
+  // Live: the controls move on their own a little
+  const ctl = document.getElementById('ctl');
+  const pads = [...ctl.querySelectorAll('.pad')], knobs = [...ctl.querySelectorAll('.knob')], sliders = [...ctl.querySelectorAll('.slider')], xy = ctl.querySelector('.xy');
+
+  // The deck
+  const deck = document.getElementById('deck');
+  const cards = [...deck.querySelectorAll('.card')];
+  const marks = [...document.querySelectorAll('#progress span')];
+  let shown = 0, target = 0, t0 = performance.now(), lastLine = -1;
+
+  function progress() {
+    const r = deck.getBoundingClientRect(), span = deck.offsetHeight - innerHeight;
+    return Math.min(1, Math.max(0, -r.top / span)) * (cards.length - 1);
+  }
+
+  function render() {
+    const wide = innerWidth > 760;
+    cards.forEach((c, i) => {
+      const l = shown - i; // < 0: still to come, 0..: settled and being covered
+      let x, s = 1, dim = 0;
+      if (l < -1) x = 110;                                  // waiting off-screen right
+      else if (l < 0) x = -l * 110;                         // sliding in from the right
+      else { x = 0; const d = Math.min(l, 3); s = 1 - d * 0.06; dim = Math.min(l, 3) * 0.18; } // pushed back
+      const back = l > 0 ? Math.min(l, 3) * (wide ? -7 : -4) : 0; // older pages peek out on the left
+      c.style.transform = `translate(calc(-50% + ${x}vw + ${back}%), -50%) scale(${s})`;
+      c.style.filter = dim ? `brightness(${1 - dim})` : '';
+      c.style.zIndex = i + 1;
+    });
+    const cur = Math.round(shown);
+    marks.forEach((m, i) => m.classList.toggle('on', i === cur));
+  }
+
+  function tick(now) {
+    target = progress();
+    shown += (target - shown) * 0.12;
+    if (Math.abs(target - shown) < 0.001) shown = target;
+    render();
+    const t = (now - t0) / 1000;
+    // live controls
+    knobs.forEach((k, i) => k.style.setProperty('--a', `${Math.sin(t * (0.9 + i * .4) + i) * 130}deg`));
+    sliders.forEach((s, i) => s.style.setProperty('--v', `${45 + Math.sin(t * (1.1 + i * .5) + i * 2) * 38}%`));
+    xy.style.setProperty('--x', `${50 + Math.sin(t * 0.8) * 34}%`); xy.style.setProperty('--y', `${50 + Math.sin(t * 1.3 + 1) * 34}%`);
+    const beat = Math.floor(t * 4);
+    pads.forEach((p, i) => p.classList.toggle('on', (beat + i * 3) % 7 === 0 || (beat + i) % 5 === 0));
+    // console lines appear while the Device page is in view
+    const n = Math.abs(shown - 2) < 0.6 ? Math.min(lines.length, Math.floor((t * 2.5) % (lines.length + 4))) : 0;
+    if (n !== lastLine) { lineEls.forEach((el, i) => el.classList.toggle('in', i < n)); lastLine = n; }
+    requestAnimationFrame(tick);
+  }
+
+  if (reduce) { lineEls.forEach(el => el.classList.add('in')); }
+  else requestAnimationFrame(tick);
+})();
+</script>
 <script data-goatcounter="https://gadlele.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

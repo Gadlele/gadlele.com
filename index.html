@@ -33,7 +33,7 @@
   nav .t::after { content: "↗"; font-size: .42em; vertical-align: top; margin-left: .25em; opacity: 0; display: inline-block; transform: translate(-6px, 6px); transition: opacity .3s, transform .3s; }
   nav:hover a, nav.auto a { opacity: .28; }
   nav a.on { opacity: 1 !important; color: var(--accent); }
-  nav a.on .d { max-height: 2em; opacity: 1; }
+  nav a.on .d { max-height: 3em; opacity: 1; line-height: 1.3; }
   nav a.on .t::after { opacity: 1; transform: none; }
   nav a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
@@ -52,7 +52,7 @@
     <nav id="nav" aria-label="Projects">
       <a href="1001tracker/" data-shape="1001" data-color="#e0283f"><span class="n">01</span><span class="t">1001 Tracker</span><span class="d">an app for the 1001 films to see</span></a>
       <a href="https://gadlele.github.io/" data-shape="fm" data-color="#6ff2d0"><span class="n">02</span><span class="t">FM-1 instruments</span><span class="d">free firmware for a little synth</span></a>
-      <a href="kollab/" data-shape="kollab" data-color="#ffb84d"><span class="n">03</span><span class="t">Kollab</span><span class="d">something new, coming soon</span></a>
+      <a href="kollab/" data-shape="kollab" data-color="#ffb84d"><span class="n">03</span><span class="t">Kollab</span><span class="d">a phone app for the EP-133 K.O. II, coming soon</span></a>
     </nav>
     <p class="hint">move the mouse through the dots</p>
   </div>
@@ -125,11 +125,19 @@
       }
       g.stroke();
     }
-    if (kind === 'kollab') { // two rings, together
-      g.lineWidth = size * 0.075;
-      const r = size * 0.27, dx = size * 0.17;
-      g.beginPath(); g.arc(cx - dx, cy, r, 0, Math.PI * 2); g.stroke();
-      g.beginPath(); g.arc(cx + dx, cy, r, 0, Math.PI * 2); g.stroke();
+    if (kind === 'kollab') { // a phone talking to a 12-pad sampler
+      const u = Math.min(size, W * 0.86 / 1.15);
+      g.lineWidth = u * 0.045;
+      const pw = u * 0.3, ph = u * 0.56, px = cx - u * 0.55, py = cy - ph / 2;
+      g.beginPath(); g.roundRect(px, py, pw, ph, u * 0.06); g.stroke();
+      g.beginPath(); g.roundRect(px + pw * 0.36, py + u * 0.04, pw * 0.28, u * 0.03, u * 0.015); g.fill();
+      for (let i = 0; i < 3; i++) { // the signal
+        g.beginPath(); g.arc(cx - u * 0.12 + i * u * 0.1, cy, u * 0.028, 0, Math.PI * 2); g.fill();
+      }
+      const s = u * 0.12, gap = u * 0.035, gx = cx + u * 0.16, gy = cy - (4 * s + 3 * gap) / 2;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+        g.beginPath(); g.roundRect(gx + c * (s + gap), gy + r * (s + gap), s, s, s * 0.22); g.fill();
+      }
     }
     const data = g.getImageData(0, 0, W, H).data;
     let filled = 0;

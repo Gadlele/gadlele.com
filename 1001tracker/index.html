@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1001 Tracker</title>
+<meta name="description" content="Your checklist for the movies you must see before you die. No account, no ads.">
+<meta property="og:title" content="1001 Tracker">
+<meta property="og:description" content="Your checklist for the movies you must see before you die.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Store links: replace APP_STORE_URL and GOOGLE_PLAY_URL below when the app is live. */
+  :root { --red: #e0283f; --cream: #f5ead9; --card: #fff8ee; --plum: #1d1428; --muted: #6b5f6f; --line: #e6d8c2; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { overflow-x: clip; }
+  body { background: var(--cream); color: var(--plum); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+
+  /* ---------- poster hero ---------- */
+  .poster { background: var(--red); color: var(--cream); position: relative; overflow: hidden; }
+  .poster::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--plum); }
+  .poster .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; padding-top: 40px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 700 15px Syne, sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; }
+  .big { font: 800 clamp(96px, 17vw, 210px)/.8 Syne, sans-serif; letter-spacing: -.04em; margin: 40px 0 18px -4px; }
+  .tag { font: 700 clamp(21px, 2.6vw, 28px)/1.2 Syne, sans-serif; max-width: 500px; }
+  .tag span { opacity: .78; font-weight: 500; }
+  .badges { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+  .badges img { height: 52px; display: block; }
+  .badges .gp img { height: 77px; margin: -12.5px -9px; } /* Google's badge has built-in padding */
+  .soon-badge { position: relative; display: block; cursor: default; }
+  .soon-badge .tip { position: absolute; left: 50%; bottom: calc(100% + 18px); transform: translate(-50%, 6px); width: 250px;
+                     background: var(--plum); color: var(--cream); font: 500 13px/1.45 Inter, sans-serif; padding: 12px 14px; border-radius: 12px;
+                     box-shadow: 0 10px 30px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s; z-index: 5; text-align: left; }
+  .soon-badge .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--plum); }
+  .soon-badge:hover .tip, .soon-badge:focus .tip, .soon-badge:focus-within .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .soon-badge:focus { outline: none; }
+  .soon-badge .stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .soon-badge .stamp span { transform: rotate(-10deg); border: 3px solid var(--cream); color: var(--cream); background: rgba(224, 40, 63, .85);
+                            font: 800 12px Syne, sans-serif; letter-spacing: 2px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .free { font: 600 12px Inter, sans-serif; letter-spacing: 2px; margin: 16px 0 10px; opacity: .85; }
+  .beta { font: 600 14px Inter, sans-serif; margin: 0 0 22px; }
+  .free + .soon { margin-top: 22px; }
+  .beta a { color: var(--cream); }
+  .soon { padding: 16px 20px; margin: 0 0 64px; max-width: 460px; border-radius: 18px;
+          background: rgba(29, 20, 40, .18); border: 1px solid rgba(245, 234, 217, .35); font-size: 14px; line-height: 1.5; }
+  .soon ul { list-style: none; padding: 0; margin: 0; }
+  .soon-title { font: 800 30px/1 Syne, sans-serif; letter-spacing: -.5px; margin: 4px 0 14px; }
+  .soon li { position: relative; padding-left: 22px; }
+  .soon li + li { margin-top: 8px; }
+  .soon li::before { content: "→"; position: absolute; left: 0; }
+  .soon b { font-weight: 600; }
+  .tip a { color: inherit; text-decoration: underline; }
+  .soon-badge .tip::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; } /* lets the pointer reach the link */
+  .soon { list-style: none; padding: 16px 20px; margin: 0 0 64px; max-width: 460px; border-radius: 18px;
+          background: rgba(29, 20, 40, .18); border: 1px solid rgba(245, 234, 217, .35); font-size: 14px; line-height: 1.5; }
+  .soon ul { list-style: none; padding: 0; margin: 0; }
+  .soon-title { font: 800 30px/1 Syne, sans-serif; letter-spacing: -.5px; margin: 4px 0 14px; }
+  .soon li { position: relative; padding-left: 22px; }
+  .soon li + li { margin-top: 8px; }
+  .soon li::before { content: "→"; position: absolute; left: 0; }
+  .soon b { font-weight: 600; }
+
+  .phones { position: relative; height: 560px; align-self: end; }
+  .phone { position: absolute; bottom: -40px; width: 230px; border: 8px solid var(--plum); border-radius: 30px; overflow: hidden;
+           background: var(--plum); box-shadow: 0 20px 50px rgba(29, 20, 40, .35); }
+  .phone img { width: 100%; display: block; }
+  .phone.l { left: 0; transform: rotate(-8deg); bottom: -70px; }
+  .phone.r { right: 0; transform: rotate(8deg); bottom: -70px; }
+  .phone.c { left: 50%; width: 250px; margin-left: -125px; z-index: 2; bottom: 0; border-bottom: 0; border-radius: 30px 30px 0 0; }
+  /* no frame below the center phone: its screen runs into the cream section */
+
+  /* ---------- features ---------- */
+  .features { padding-block: 96px 88px; }
+  .features h2 { font: 800 clamp(34px, 5vw, 52px)/1 Syne, sans-serif; letter-spacing: -1px; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .card b { display: block; font: 700 21px/1.25 Syne, sans-serif; margin-bottom: 8px; }
+  .card b::before { content: ""; display: block; width: 32px; height: 5px; border-radius: 3px; background: var(--red); margin-bottom: 16px; }
+  .card span { color: var(--muted); font-size: 15px; }
+
+
+  /* ---------- support ---------- */
+  .support { padding-block: 0 96px; }
+  .support .box { background: var(--plum); color: var(--cream); border-radius: 28px; padding: 40px;
+                  display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .support h2 { font: 800 clamp(26px, 3.6vw, 36px)/1.1 Syne, sans-serif; letter-spacing: -.5px; max-width: 560px; }
+  .support p { opacity: .8; margin-top: 8px; max-width: 560px; }
+  .support p.why { font-size: 13px; opacity: .65; margin-top: 12px; }
+  .kofi { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: var(--cream); text-decoration: none;
+          font: 700 17px Syne, sans-serif; padding: 16px 26px; border-radius: 999px; white-space: nowrap; }
+  .kofi:hover { filter: brightness(1.08); }
+  @media (max-width: 600px) { .support .box { padding: 28px 24px; border-radius: 22px; } }
+
+  footer { background: var(--plum); color: #cfc4d3; padding-block: 36px 48px; font-size: 13px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; font-size: 14px; color: var(--cream); font-weight: 500; }
+  footer p { max-width: 760px; margin: 6px 0; }
+
+  @media (max-width: 860px) {
+    .poster .wrap { grid-template-columns: 1fr; }
+    .soon { margin-bottom: 20px; }
+    .phones { height: 320px; max-width: 420px; width: 100%; justify-self: center; }
+    .phone { width: 160px; border-width: 6px; border-radius: 22px; }
+    .poster::after { height: 6px; }
+    .phone.c { width: 180px; margin-left: -90px; }
+    .phone.l { left: 4px; } .phone.r { right: 4px; }
+  }
+  /* Syne draws short (old-style) digits by default: '1001' as tall as the capitals */
+  header a, .brand { font-variant-numeric: lining-nums; }
+</style>
+</head>
+<body>
+<section class="poster">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="assets/icon.png" alt="">1001 Tracker</div>
+      <h1 class="big" aria-label="1001 Tracker">1001</h1>
+      <p class="tag">Your checklist for the movies you must see before you die.<br><span>Tick them off, find your next one, keep your notes.</span></p>
+      <div class="badges">
+        <!-- App Store: plain badge until Apple approves the app. When it is live, replace this <span> with:
+             <a href="https://apps.apple.com/app/id6830646151" aria-label="Download on the App Store"><img src="assets/appstore.svg" alt="Download on the App Store"></a> -->
+        <span><img src="assets/appstore.svg" alt="Download on the App Store"></span>
+        <span class="gp soon-badge" tabindex="0" aria-describedby="gp-tip" aria-label="Google Play: in beta testing"><img src="assets/googleplay.png" alt="Get it on Google Play"><span class="tip" id="gp-tip" role="tooltip">The app is in beta testing right now: coming soon to Google Play.</span></span>
+      </div>
+      <p class="free">NO ACCOUNT · NO ADS</p>
+      <div class="soon">
+      <h2 class="soon-title">Coming in the next update</h2>
+      <ul>
+        <li><b>Two-way Trakt sync</b>: your watched films and watchlist, always in step</li>
+        <li><b>Three lists to choose from</b>: the first edition (2003), the new 2026 edition, or every film from every edition, with 17 more films</li>
+        <li><b>Film titles in your language</b>: Italian, French, German, Spanish, Japanese and more</li>
+        <li><b>Excel export</b>: your list as a spreadsheet to open and share</li>
+      </ul>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone l"><img src="assets/shot_2_detail.jpg" alt="A film page in the app"></div>
+      <div class="phone r"><img src="assets/shot_3_pick.jpg" alt="The random pick"></div>
+      <div class="phone c"><img src="assets/shot_1_list.jpg" alt="The list of films"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap features">
+  <h2>Everything for the list.</h2>
+  <div class="grid">
+    <div class="card"><b>The whole list</b><span>The first edition of 2003, the new 2026 edition, or all 1267 films from every edition.</span></div>
+    <div class="card"><b>Filters that matter</b><span>Decade, year, genre, country and running time. Titles and search in your language.</span></div>
+    <div class="card"><b>Tonight's film</b><span>A random pick among the films you haven't seen, with your filters applied.</span></div>
+    <div class="card"><b>Your notes</b><span>Thoughts, who you watched it with, your own score. Searchable.</span></div>
+    <div class="card"><b>Trakt &amp; Letterboxd</b><span>Two-way Trakt sync, or import your Letterboxd export. Export your list to Excel.</span></div>
+    <div class="card"><b>Director palettes</b><span>Themes inspired by Wes Anderson, Bava, Wong Kar-wai, Kubrick and more.</span></div>
+  </div>
+</section>
+
+<section class="wrap support">
+  <div class="box">
+    <div>
+      <h2>Help me keep the app alive.</h2>
+      <p>If 1001 Tracker keeps you company on your way through the list, consider a small donation on Ko-fi.</p>
+      <p class="why">Why a tip on top of the app's price? 1001 Tracker has no ads and never will, so it earns nothing from them. Building and maintaining it has ongoing costs (developer accounts, domain, data licenses) that the app alone doesn't cover yet. Together we can keep it going for a long time!</p>
+    </div>
+    <a class="kofi" href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav><a href="changelog.html">What&#x27;s new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+    <p>1001 Tracker is an unofficial fan app, not affiliated with the authors or publishers of "1001 Movies You Must See Before You Die".</p>
+    <p>Film data: Wikidata, Wikipedia, 1001 Movies Wiki, Trakt. 1001 Tracker uses Trakt but is not endorsed or certified by Trakt.</p>
+    <p>App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+<script data-goatcounter="https://gadlele.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

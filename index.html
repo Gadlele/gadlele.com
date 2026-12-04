@@ -39,8 +39,8 @@
   nav a.on .t::after { opacity: 1; transform: none; }
   nav a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .hint { font: 400 11px/1 "Space Mono", monospace; color: var(--dim); letter-spacing: .06em; text-transform: uppercase; margin: 18px 0 0; }
-  @media (hover: none) { .hint { display: none; } }
+  .hint { display: inline-block; font: 400 12px/1 "Space Mono", monospace; color: var(--dim); letter-spacing: .06em; text-transform: uppercase; margin: 22px 0 0; text-decoration: none; transition: color .2s; }
+  .hint:hover { color: var(--fg); }
 </style>
 </head>
 <body>
@@ -48,7 +48,6 @@
 <div class="ui">
   <div class="top">
     <h1>gadlele</h1>
-    <a href="mailto:hello@gadlele.com">hello@gadlele.com</a>
   </div>
   <div>
     <nav id="nav" aria-label="Projects">
@@ -56,7 +55,7 @@
       <a href="https://gadlele.github.io/" data-shape="fm" data-color="#6ff2d0"><span class="n">02</span><span class="t">FM-1 instruments</span><span class="d">free firmware for the M-VAVE FM-1</span></a>
       <a href="kollab/" data-shape="kollab" data-color="#ffb84d"><span class="n">03</span><span class="t">Kollab</span><span class="d">a phone app for the EP-133 K.O. II, coming soon</span></a>
     </nav>
-    <p class="hint">move the mouse through the dots</p>
+    <a class="hint" href="mailto:hello@gadlele.com">hello@gadlele.com</a>
   </div>
 </div>
 

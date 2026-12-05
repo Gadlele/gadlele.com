@@ -3,11 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kollab</title>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+<title>KOllab – a toolbox for the EP-133 K.O. II</title>
+<meta name="description" content="KOllab: a phone app for the Teenage Engineering EP-133 K.O. II. Live controls, a sample lab and a direct USB-C connection. Coming soon to Android and iPhone.">
+<meta name="theme-color" content="#1d1e20">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d1e20; --ink: #2c2d30; --surface: #f2f2f0; --gray: #c8c9cb; --mid: #8e8f92;
+    --text: #1d1e20; --muted: #4a4c50; --on-dark: #f2f2f0; --muted-dark: #a9abb0;
+    --orange: #ff5f1f;
+    --sans: "Space Grotesk", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--on-dark); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .mono { font-family: var(--mono); }
+
+  /* Top bar */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+         padding: 18px clamp(18px, 3.4vw, 44px); font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+         color: var(--muted-dark); mix-blend-mode: difference; }
+  .top a { text-decoration: none; color: #e6e6e6; }
+
+  /* Hero */
+  .hero { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px;
+          padding: 120px clamp(18px, 6vw, 96px) 80px; position: relative; overflow: hidden; }
+  .hero .icon { width: 84px; height: 84px; display: block; }
+  .hero h1 { margin: 0; font: 700 clamp(64px, 14vw, 200px)/.86 var(--sans); letter-spacing: -.055em; }
+  .hero h1 b { color: var(--orange); font-weight: 700; }
+  .hero p { margin: 0; max-width: 520px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted-dark); }
+  .hero p strong { color: var(--on-dark); font-weight: 500; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid #45474b; color: var(--muted-dark); }
+  .tag.hot { border-color: var(--orange); color: var(--orange); }
+  .scroll { position: absolute; left: clamp(18px, 6vw, 96px); bottom: 32px; font: 400 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted-dark); display: flex; gap: 10px; align-items: center; }
+  .scroll i { width: 10px; height: 10px; background: var(--orange); animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* pad grid in the hero background */
+  .hero-pads { position: absolute; right: clamp(-60px, 4vw, 80px); top: 50%; transform: translateY(-50%);
+               display: grid; grid-template-columns: repeat(3, var(--p)); gap: calc(var(--p) * .3); --p: clamp(60px, 9vw, 130px); opacity: .9; z-index: -0; }
+  .hero-pads span { width: var(--p); height: var(--p); background: #2a2b2e; transition: background .15s; }
+  .hero-pads span.lit { background: var(--orange); }
+  .hero-pads span.soft { background: #3b3c40; }
+  .hero > *:not(.hero-pads):not(.scroll) { position: relative; z-index: 1; }
+  .hero .scroll { z-index: 1; }
+
+  /* The carousel: pages slide in from the right and pile up on top of each other */
+  .deck { position: relative; height: calc(var(--n) * 100vh); }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .deck { --spine: 76px; }
+  .card {
+    position: absolute; top: 50%; left: 50%; width: min(1060px, calc(100vw - 48px - 3 * var(--spine))); height: min(640px, 76svh);
+    margin: 0; will-change: transform;
+    display: grid; grid-template-columns: var(--spine) 1.05fr 1fr; overflow: hidden;
+    box-shadow: -30px 0 60px -30px rgba(0,0,0,.65);
+  }
+  .card .txt { padding: clamp(22px, 3.6vw, 52px); display: flex; flex-direction: column; min-width: 0; }
+  .card .num { font: 700 12px/1 var(--mono); letter-spacing: .1em; display: flex; justify-content: space-between; }
+  /* the title runs up the left edge: it stays readable when the next page covers the rest */
+  .spine {
+    all: unset; box-sizing: border-box; cursor: pointer; writing-mode: vertical-rl; transform: rotate(180deg);
+    display: flex; justify-content: space-between; align-items: center; padding: 26px 0; color: inherit;
+    border-left: 1px solid rgba(128,128,128,.28); transition: background .2s;
+  }
+  .spine:hover { background: rgba(128,128,128,.12); }
+  .spine:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+  .spine .st { margin: 0; font: 700 clamp(28px, 3.1vw, 42px)/1 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  .spine .sn { font: 700 12px/1 var(--mono); letter-spacing: .1em; }
+  .card .lead { font-size: clamp(19px, 1.9vw, 27px); line-height: 1.3; margin: auto 0 4px; font-weight: 500; letter-spacing: -.01em; }
+  .card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .card li { font: 400 11px/1 var(--mono); letter-spacing: .04em; padding: 7px 8px; border: 1px solid currentColor; opacity: .75; }
+  .card .art { position: relative; overflow: hidden; display: grid; place-items: center; }
+
+  .c-live { background: var(--surface); color: var(--text); }
+  .c-live .art { background: var(--gray); }
+  .c-lab { background: var(--orange); color: #1d1e20; }
+  .c-lab .art { background: #1d1e20; }
+  .c-files { background: var(--ink); color: var(--on-dark); }
+  .c-files .art { background: #232427; }
+  .c-pat { background: var(--gray); color: var(--text); }
+  .c-pat .art { background: var(--surface); }
+
+  /* screenshot (placeholder until the real one arrives) */
+  .shot { position: absolute; top: 8%; bottom: 8%; left: 50%; transform: translateX(-50%); aspect-ratio: 9 / 19.5; max-width: 80%; border: 2px dashed currentColor; opacity: .55;
+          display: grid; place-items: center; text-align: center; font: 400 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot.has-img { border: 0; opacity: 1; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+
+  /* art: Live controls */
+  .ctl { display: grid; grid-template-columns: repeat(4, 54px); grid-auto-rows: 54px; gap: 10px; }
+  .ctl .pad { background: var(--surface); border: 2px solid #1d1e20; }
+  .ctl .pad.on { background: var(--orange); }
+  .ctl .knob { border-radius: 50%; background: #1d1e20; position: relative; }
+  .ctl .knob::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 16px; margin-left: -1.5px; background: var(--surface); transform-origin: 50% 21px; transform: rotate(var(--a, 0deg)); }
+  .ctl .slider { grid-row: span 2; background: #1d1e20; position: relative; }
+  .ctl .slider::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: var(--v, 40%); height: 12px; background: var(--orange); }
+  .ctl .xy { grid-column: span 2; grid-row: span 2; background: #1d1e20; position: relative;
+             background-image: linear-gradient(#36373b 1px, transparent 1px), linear-gradient(90deg, #36373b 1px, transparent 1px); background-size: 16px 16px; }
+  .ctl .xy::after { content: ""; position: absolute; width: 14px; height: 14px; background: var(--orange); left: var(--x, 60%); top: var(--y, 30%); transform: translate(-50%, -50%); }
+
+
+  /* progress */
+  .progress { position: absolute; left: 50%; bottom: clamp(14px, 3svh, 30px); transform: translateX(-50%); display: flex; gap: 22px; z-index: 20;
+              font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-dark); }
+  .progress span { display: flex; align-items: center; gap: 8px; transition: color .3s; }
+  .progress span::before { content: ""; width: 8px; height: 8px; background: #45474b; transition: background .3s; }
+  .progress span.on { color: var(--on-dark); }
+  .progress span.on::before { background: var(--orange); }
+
+  /* End */
+  .end { min-height: 80vh; display: grid; align-content: center; gap: 26px; padding: 100px clamp(18px, 6vw, 96px); }
+  .end h2 { margin: 0; font: 700 clamp(44px, 8vw, 120px)/.9 var(--sans); letter-spacing: -.05em; }
+  .end h2 span { color: var(--orange); }
+  .end p { margin: 0; max-width: 560px; color: var(--muted-dark); font-size: 18px; }
+  .btn { justify-self: start; display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: #1d1e20; text-decoration: none;
+         font: 700 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 16px 20px; transition: background .2s; }
+  .btn:hover { background: var(--on-dark); }
+  footer { padding: 26px clamp(18px, 6vw, 96px) 40px; border-top: 1px solid #333438; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between;
+           font: 400 12px/1.6 var(--mono); color: var(--muted-dark); }
+  footer a { text-decoration: none; } footer a:hover { color: var(--on-dark); }
+
+  @media (max-width: 760px) {
+    .deck { --spine: 54px; }
+    .card { grid-template-columns: 1fr; grid-template-rows: var(--spine) auto 1fr; width: calc(100vw - 28px);
+            height: min(660px, calc(100svh - 110px - 3 * var(--spine))); }
+    .spine { writing-mode: horizontal-tb; transform: none; flex-direction: row-reverse; padding: 0 18px; border-left: 0; border-bottom: 1px solid rgba(128,128,128,.28); }
+    .spine .st { font-size: 24px; }
+    .card .txt { padding: 18px; }
+    .card .lead { font-size: 17px; margin-top: 14px; }
+    .card .art { min-height: 0; }
+    .ctl { grid-template-columns: repeat(4, 40px); grid-auto-rows: 40px; gap: 8px; }
+    .hero-pads { opacity: .35; }
+    .progress { gap: 12px; }
+    .progress span { font-size: 0; gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .deck { height: auto !important; }
+    .stage { position: static; height: auto; overflow: visible; display: grid; gap: 24px; justify-items: center; padding: 40px 0; }
+    .card { position: relative; top: auto; left: auto; transform: none !important; }
+    .progress { display: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 <body>
-<main><h1>Kollab</h1><p>Coming soon.</p></main>
+<header class="top">
+  <a href="../">← Gadlele</a>
+  <a href="mailto:hello@gadlele.com">hello@gadlele.com</a>
+</header>
+
+<section class="hero">
+  <div class="hero-pads" id="heroPads" aria-hidden="true"></div>
+  <img class="icon" src="assets/icon.png" alt="" width="84" height="84">
+  <h1>K<b>O</b>llab</h1>
+  <p><strong>A laboratory for the K.O. II on your phone.</strong> Plug in with a USB-C cable and play it, shape your samples, back up your projects and much more.</p>
+  <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span></div>
+  <div class="scroll"><i aria-hidden="true"></i>Scroll</div>
+</section>
+
+<section class="deck" id="deck" style="--n: 4" aria-label="What KOllab does">
+  <div class="stage">
+    <article class="card c-live">
+      <button class="spine" type="button" data-i="0" aria-label="Go to Controller"><span class="sn">01</span><span class="st" role="heading" aria-level="2">Controller</span></button>
+      <div class="txt">
+        <div class="num"><span>01 / 04</span><span>LIVE</span></div>
+        <p class="lead">Pads, knobs, sliders, LFOs, gyro, chords, keys and an XY pad, laid out the way you play. Every control sends the note or CC you choose.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-live.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <article class="card c-lab">
+      <button class="spine" type="button" data-i="1" aria-label="Go to Lab"><span class="sn">02</span><span class="st" role="heading" aria-level="2">Lab</span></button>
+      <div class="txt">
+        <div class="num"><span>02 / 04</span><span>SAMPLES</span></div>
+        <p class="lead">Open any sound or record one, and it is converted on the spot to the K.O. II&#x27;s own format. Cut it, shape it with effects you hear live, then send it straight to a slot.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-lab.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <article class="card c-files">
+      <button class="spine" type="button" data-i="2" aria-label="Go to Files"><span class="sn">03</span><span class="st" role="heading" aria-level="2">Files</span></button>
+      <div class="txt">
+        <div class="num"><span>03 / 04</span><span>MEMORY</span></div>
+        <p class="lead">The K.O. II&#x27;s memory on your phone. See, listen, rename, move and delete samples, send many at once, and back up every project and sample in one zip.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-files.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <article class="card c-pat">
+      <button class="spine" type="button" data-i="3" aria-label="Go to Patterns"><span class="sn">04</span><span class="st" role="heading" aria-level="2">Patterns</span></button>
+      <div class="txt">
+        <div class="num"><span>04 / 04</span><span>PROJECTS</span></div>
+        <p class="lead">Bring a project to your phone and look at its scenes and patterns as a step grid, even without the K.O. II.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-patterns.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <nav class="progress" id="progress" aria-hidden="true" style="pointer-events:auto"><span>Live</span><span>Lab</span><span>Files</span><span>Patterns</span></nav>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Coming soon<span>.</span></h2>
+  <p>KOllab is being finished for Android and iPhone. Want to know when it is out, or have an idea for it? Write to me.</p>
+  <a class="btn" href="mailto:hello@gadlele.com?subject=KOllab">Write to me <span aria-hidden="true">↗</span></a>
+</section>
+
+<footer>
+  <span>KOllab is an independent project, not affiliated with Teenage Engineering. EP-133 and K.O. II are theirs.</span>
+  <nav><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="../">gadlele.com</a></nav>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero: a 3 x 4 pad grid that lights up in a pattern
+  const hp = document.getElementById('heroPads');
+  for (let i = 0; i < 12; i++) hp.appendChild(document.createElement('span'));
+  const hpads = [...hp.children];
+  hpads.slice(9).forEach(s => s.classList.add('soft'));
+  hpads[0].classList.add('lit');
+  if (!reduce) {
+    const seq = [0, 4, 8, 4, 2, 4, 6, 4, 1, 7, 3, 5];
+    let k = 0;
+    setInterval(() => { hpads.forEach(s => s.classList.remove('lit')); hpads[seq[k++ % seq.length]].classList.add('lit'); }, 260);
+  }
+
+  // Live: the controls move on their own a little
+  const ctl = document.getElementById('ctl');
+  const q = sel => ctl ? [...ctl.querySelectorAll(sel)] : [];
+  const pads = q('.pad'), knobs = q('.knob'), sliders = q('.slider'), xy = ctl && ctl.querySelector('.xy');
+
+  // The deck
+  const deck = document.getElementById('deck');
+  const cards = [...deck.querySelectorAll('.card')];
+  const marks = [...document.querySelectorAll('#progress span')];
+  let shown = 0, target = 0, t0 = performance.now();
+
+  function progress() {
+    const r = deck.getBoundingClientRect(), span = deck.offsetHeight - innerHeight;
+    return Math.min(1, Math.max(0, -r.top / span)) * (cards.length - 1);
+  }
+
+  function render() {
+    const wide = innerWidth > 760;
+    const sp = parseFloat(getComputedStyle(deck).getPropertyValue('--spine')) || 76;
+    const shift = Math.min(shown, cards.length - 1, 3) * sp / 2; // keeps the whole pile centred
+    cards.forEach((c, i) => {
+      const l = shown - i; // < 0: still to come, 0..: settled and being covered
+      let x = 0, dim = 0;
+      if (l < -1) x = 110;                                  // waiting off-screen right
+      else if (l < 0) x = -l * 110;                         // sliding in from the right
+      else dim = Math.min(l, 3) * 0.14;                     // covered pages dim a little
+      const back = l > 0 ? -Math.min(l, 3) * sp : 0;        // each older page shows its title strip
+      c.style.transform = wide
+        ? `translate(calc(-50% + ${x}vw + ${back + shift}px), -50%)`
+        : `translate(calc(-50% + ${x}vw), calc(-50% + ${back + shift}px))`;
+      c.style.filter = dim ? `brightness(${1 - dim})` : '';
+      c.style.zIndex = i + 1;
+    });
+    const cur = Math.round(shown);
+    marks.forEach((m, i) => m.classList.toggle('on', i === cur));
+  }
+
+  // a title strip takes you back to its page
+  const goTo = i => {
+    const span = deck.offsetHeight - innerHeight;
+    scrollTo({ top: deck.offsetTop + span * i / (cards.length - 1), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  deck.querySelectorAll('.spine').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.i)));
+  marks.forEach((m, i) => { m.style.cursor = 'pointer'; m.addEventListener('click', () => goTo(i)); });
+
+  function tick(now) {
+    target = progress();
+    shown += (target - shown) * 0.12;
+    if (Math.abs(target - shown) < 0.001) shown = target;
+    render();
+    const t = (now - t0) / 1000;
+    // live controls
+    knobs.forEach((k, i) => k.style.setProperty('--a', `${Math.sin(t * (0.9 + i * .4) + i) * 130}deg`));
+    sliders.forEach((s, i) => s.style.setProperty('--v', `${45 + Math.sin(t * (1.1 + i * .5) + i * 2) * 38}%`));
+    if (xy) { xy.style.setProperty('--x', `${50 + Math.sin(t * 0.8) * 34}%`); xy.style.setProperty('--y', `${50 + Math.sin(t * 1.3 + 1) * 34}%`); }
+    const beat = Math.floor(t * 4);
+    pads.forEach((p, i) => p.classList.toggle('on', (beat + i * 3) % 7 === 0 || (beat + i) % 5 === 0));
+    requestAnimationFrame(tick);
+  }
+
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
 <script data-goatcounter="https://gadlele.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
   .hero h1 b { color: var(--orange); font-weight: 700; }
   .hero p { margin: 0; max-width: 520px; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted-dark); }
   .hero p strong { color: var(--on-dark); font-weight: 500; }
+  .hero p.claim { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; color: var(--on-dark); max-width: 640px; }
   .tags { display: flex; gap: 8px; flex-wrap: wrap; }
   .tag { font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: 1px solid #45474b; color: var(--muted-dark); }
   .tag.hot { border-color: var(--orange); color: var(--orange); }
@@ -55,14 +56,14 @@
   /* The carousel: pages slide in from the right and pile up on top of each other */
   .deck { position: relative; height: calc(var(--n) * 100vh); }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-  .deck { --spine: 76px; }
+  .deck { --spine: 64px; }
   .card {
-    position: absolute; top: 50%; left: 50%; width: min(1060px, calc(100vw - 48px - 3 * var(--spine))); height: min(640px, 76svh);
+    position: absolute; top: 50%; left: 50%; width: min(1100px, calc(100vw - 48px - (var(--n) - 1) * var(--spine))); height: min(660px, 80svh);
     margin: 0; will-change: transform;
-    display: grid; grid-template-columns: var(--spine) 1.05fr 1fr; overflow: hidden;
+    display: grid; grid-template-columns: var(--spine) minmax(0, 1fr) clamp(220px, 24vw, 330px); overflow: hidden;
     box-shadow: -30px 0 60px -30px rgba(0,0,0,.65);
   }
-  .card .txt { padding: clamp(22px, 3.6vw, 52px); display: flex; flex-direction: column; min-width: 0; }
+  .card .txt { padding: clamp(20px, 2.8vw, 40px); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
   .card .num { font: 700 12px/1 var(--mono); letter-spacing: .1em; display: flex; justify-content: space-between; }
   /* the title runs up the left edge: it stays readable when the next page covers the rest */
   .spine {
@@ -72,21 +73,31 @@
   }
   .spine:hover { background: rgba(128,128,128,.12); }
   .spine:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
-  .spine .st { margin: 0; font: 700 clamp(28px, 3.1vw, 42px)/1 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
+  .spine .st { margin: 0; font: 700 clamp(26px, 2.6vw, 36px)/1 var(--sans); letter-spacing: -.035em; white-space: nowrap; }
   .spine .sn { font: 700 12px/1 var(--mono); letter-spacing: .1em; }
-  .card .lead { font-size: clamp(19px, 1.9vw, 27px); line-height: 1.3; margin: auto 0 4px; font-weight: 500; letter-spacing: -.01em; }
-  .card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .card li { font: 400 11px/1 var(--mono); letter-spacing: .04em; padding: 7px 8px; border: 1px solid currentColor; opacity: .75; }
+  .card h3 { margin: auto 0 10px; font: 700 clamp(24px, 2.4vw, 34px)/1.08 var(--sans); letter-spacing: -.03em; }
+  .card .lead { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.4; margin: 0 0 14px; font-weight: 500; }
+  .card .short { display: none; }
+  .card ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 5px; }
+  .card li { font-size: clamp(12.5px, 1vw, 14px); line-height: 1.38; padding-left: 16px; position: relative; opacity: .86; }
+  .card li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; background: currentColor; opacity: .55; }
+  .c-live li::before, .c-pat li::before, .c-files li::before, .c-proj li::before { background: var(--orange); opacity: 1; }
+  .card .made { margin: 0; padding-top: 12px; border-top: 1px solid currentColor; font: 400 12px/1.5 var(--mono); letter-spacing: .02em; opacity: .9; }
+  .card .made b { text-transform: uppercase; letter-spacing: .1em; margin-right: 6px; }
   .card .art { position: relative; overflow: hidden; display: grid; place-items: center; }
 
   .c-live { background: var(--surface); color: var(--text); }
   .c-live .art { background: var(--gray); }
   .c-lab { background: var(--orange); color: #1d1e20; }
-  .c-lab .art { background: #1d1e20; }
-  .c-files { background: var(--ink); color: var(--on-dark); }
-  .c-files .art { background: #232427; }
+  .c-lab .art { background: var(--ink); }
   .c-pat { background: var(--gray); color: var(--text); }
   .c-pat .art { background: var(--surface); }
+  .c-proj { background: var(--ink); color: var(--on-dark); }
+  .c-proj .art { background: #232427; }
+  .c-files { background: var(--surface); color: var(--text); }
+  .c-files .art { background: var(--gray); }
+  .c-app { background: var(--orange); color: #1d1e20; }
+  .c-app .art { background: var(--ink); }
 
   /* screenshot (placeholder until the real one arrives) */
   .shot { position: absolute; top: 8%; bottom: 8%; left: 50%; transform: translateX(-50%); aspect-ratio: 9 / 19.5; max-width: 80%; border: 2px dashed currentColor; opacity: .55;
@@ -128,13 +139,16 @@
   footer a { text-decoration: none; } footer a:hover { color: var(--on-dark); }
 
   @media (max-width: 760px) {
-    .deck { --spine: 54px; }
+    .deck { --spine: 44px; }
     .card { grid-template-columns: 1fr; grid-template-rows: var(--spine) auto 1fr; width: calc(100vw - 28px);
-            height: min(660px, calc(100svh - 110px - 3 * var(--spine))); }
+            height: min(660px, calc(100svh - 100px - (var(--n) - 1) * var(--spine))); }
     .spine { writing-mode: horizontal-tb; transform: none; flex-direction: row-reverse; padding: 0 18px; border-left: 0; border-bottom: 1px solid rgba(128,128,128,.28); }
-    .spine .st { font-size: 24px; }
-    .card .txt { padding: 18px; }
-    .card .lead { font-size: 17px; margin-top: 14px; }
+    .spine .st { font-size: 20px; }
+    .card .txt { padding: 14px 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 21px; }
+    .card .lead, .card ul, .card .made { display: none; }
+    .card .num { display: none; }
+    .card .short { display: block; margin: 0; font-size: 15px; line-height: 1.35; }
     .card .art { min-height: 0; }
     .ctl { grid-template-columns: repeat(4, 40px); grid-auto-rows: 40px; gap: 8px; }
     .hero-pads { opacity: .35; }
@@ -160,18 +174,23 @@
   <div class="hero-pads" id="heroPads" aria-hidden="true"></div>
   <img class="icon" src="assets/icon.png" alt="" width="84" height="84">
   <h1>K<b>O</b>llab</h1>
-  <p><strong>A laboratory for the K.O. II on your phone.</strong> Plug in with a USB-C cable and play it, shape your samples, back up your projects and much more.</p>
+  <p class="claim">Make it anywhere. Pour it in at home.</p>
+  <p>Compose, shape samples and prepare your projects on your phone, even without the K.O. II. <strong>Plug in when you're back and send it all over.</strong></p>
   <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span></div>
   <div class="scroll"><i aria-hidden="true"></i>Scroll</div>
 </section>
 
-<section class="deck" id="deck" style="--n: 4" aria-label="What KOllab does">
+<section class="deck" id="deck" style="--n: 6" aria-label="What KOllab does">
   <div class="stage">
     <article class="card c-live">
-      <button class="spine" type="button" data-i="0" aria-label="Go to Controller"><span class="sn">01</span><span class="st" role="heading" aria-level="2">Controller</span></button>
+      <button class="spine" type="button" data-i="0" aria-label="Go to Live"><span class="sn">01</span><span class="st" role="heading" aria-level="2">Live</span></button>
       <div class="txt">
-        <div class="num"><span>01 / 04</span><span>LIVE</span></div>
-        <p class="lead">Pads, knobs, sliders, LFOs, gyro, chords, keys and an XY pad, laid out the way you play. Every control sends the note or CC you choose.</p>
+        <div class="num"><span>01 / 06</span></div>
+        <h3>Your phone, your controller.</h3>
+        <p class="lead">Build the controller you want, page by page, and play the K.O. II with it.</p>
+        <p class="short">Pads, knobs, XY, chords and keys, on pages you build. LFOs and tilt move them for you.</p>
+        <ul><li>Pads, knobs, sliders, XY pads and keys, each on the MIDI channel you choose.</li><li>Chord pages: pick a scale, make your own chords of up to 5 notes, or split the keys: chords on the left, notes on the right.</li><li>Hold a pad to roll it in time, or to shift it an octave down or up.</li><li>LFOs, tilt control from your phone, MIDI learn and a Panic button.</li><li>Ready-made pages for the K.O. II&#x27;s four groups: pads light up when it plays and show the name of each sound.</li><li>Save your layouts, share them, import other people&#x27;s.</li></ul>
+        <p class="made"><b>Made for</b> playing live with controls that move on their own, driven by LFOs and the tilt of your phone.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="shot has-img"><img src="assets/shot-live.webp" alt="" width="780" height="1688" decoding="async"></div>
@@ -181,37 +200,79 @@
     <article class="card c-lab">
       <button class="spine" type="button" data-i="1" aria-label="Go to Lab"><span class="sn">02</span><span class="st" role="heading" aria-level="2">Lab</span></button>
       <div class="txt">
-        <div class="num"><span>02 / 04</span><span>SAMPLES</span></div>
-        <p class="lead">Open any sound or record one, and it is converted on the spot to the K.O. II&#x27;s own format. Cut it, shape it with effects you hear live, then send it straight to a slot.</p>
+        <div class="num"><span>02 / 06</span></div>
+        <h3>A sound lab in your pocket.</h3>
+        <p class="lead">Bring in any sound, shape it while it plays, and drop it straight into a slot.</p>
+        <p class="short">Any sound in, K.O. II-ready out. Shape it with effects you hear live, then send it to a slot.</p>
+        <ul><li>Open WAV, AIFF, MP3, M4A, FLAC or the sound of a video, or record from the mic. It&#x27;s ready for the K.O. II right away.</li><li>Cut, fade, normalize, reverse, trim silence.</li><li>Effects you hear as the sound loops: EQ, compressor, tape, tube and fuzz saturation, bitcrush, distortion, phaser, chorus, tremolo, octaver.</li><li>Change the speed without changing the pitch, or the pitch without changing the length.</li><li>Slice a loop on its hits and send each slice to its own slot.</li><li>Find a loop&#x27;s BPM, save effect recipes, process many files at once, and reduce size so more samples fit.</li></ul>
+        <p class="made"><b>Made for</b> hearing every change as you make it, then sending the result straight to the K.O. II or saving it as WAV.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="shot has-img"><img src="assets/shot-lab.webp" alt="" width="780" height="1688" decoding="async"></div>
       </div>
     </article>
 
-    <article class="card c-files">
-      <button class="spine" type="button" data-i="2" aria-label="Go to Files"><span class="sn">03</span><span class="st" role="heading" aria-level="2">Files</span></button>
-      <div class="txt">
-        <div class="num"><span>03 / 04</span><span>MEMORY</span></div>
-        <p class="lead">The K.O. II&#x27;s memory on your phone. See, listen, rename, move and delete samples, send many at once, and back up every project and sample in one zip.</p>
-      </div>
-      <div class="art" aria-hidden="true">
-        <div class="shot has-img"><img src="assets/shot-files.webp" alt="" width="780" height="1688" decoding="async"></div>
-      </div>
-    </article>
-
     <article class="card c-pat">
-      <button class="spine" type="button" data-i="3" aria-label="Go to Patterns"><span class="sn">04</span><span class="st" role="heading" aria-level="2">Patterns</span></button>
+      <button class="spine" type="button" data-i="2" aria-label="Go to Patterns"><span class="sn">03</span><span class="st" role="heading" aria-level="2">Patterns</span></button>
       <div class="txt">
-        <div class="num"><span>04 / 04</span><span>PROJECTS</span></div>
-        <p class="lead">Bring a project to your phone and look at its scenes and patterns as a step grid, even without the K.O. II.</p>
+        <div class="num"><span>03 / 06</span></div>
+        <h3>Compose anywhere.</h3>
+        <p class="lead">Take a project off the K.O. II and keep writing on the train, on the sofa, on holiday. No K.O. II needed.</p>
+        <p class="short">Write patterns and songs on your phone, with the project&#x27;s own sounds. Send them back when you&#x27;re home.</p>
+        <ul><li>A step grid for every group and scene, with velocity, length, accents, ratchets, humanize, euclidean fills and groove styles.</li><li>Draw fader moves (volume, filter, pitch and more) on a graph.</li><li>Listen on your phone with the project&#x27;s own sounds, with mute and solo. Export the audio as one mix or one file per group.</li><li>Line up scenes into a Song, play it through and export it as WAV.</li><li>MIDI in and out, and a library of your own patterns.</li><li>Send it back to the K.O. II, even a single scene: a backup first, a check after.</li></ul>
+        <p class="made"><b>Made for</b> writing a whole song away from home and hearing it the way it will sound.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="shot has-img"><img src="assets/shot-patterns.webp" alt="" width="780" height="1688" decoding="async"></div>
       </div>
     </article>
 
-    <nav class="progress" id="progress" aria-hidden="true" style="pointer-events:auto"><span>Live</span><span>Lab</span><span>Files</span><span>Patterns</span></nav>
+    <article class="card c-proj">
+      <button class="spine" type="button" data-i="3" aria-label="Go to Projects"><span class="sn">04</span><span class="st" role="heading" aria-level="2">Projects</span></button>
+      <div class="txt">
+        <div class="num"><span>04 / 06</span></div>
+        <h3>All nine projects, in your hands.</h3>
+        <p class="lead">See, save and rearrange the K.O. II&#x27;s nine projects from your phone.</p>
+        <p class="short">Back up, copy, swap and restore the nine projects. Reshape pads and kits, with a safety copy every time.</p>
+        <ul><li>See every project; back up one or all of them.</li><li>Open a project on the K.O. II from your phone; copy one to another slot or swap two.</li><li>Restore from a backup, including those made with the official tool: choose which project goes to which slot.</li><li>Put a sample on a pad, change a pad&#x27;s sound, swap pads, even across groups.</li><li>Set each pad&#x27;s volume, pitch, pan, attack, release and play mode.</li><li>Kits: save a group&#x27;s sounds and settings, then load them into another project.</li></ul>
+        <p class="made"><b>Made for</b> changing things without fear. Before anything is replaced, a safety copy stays on your phone.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-projects.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <article class="card c-files">
+      <button class="spine" type="button" data-i="4" aria-label="Go to Files"><span class="sn">05</span><span class="st" role="heading" aria-level="2">Files</span></button>
+      <div class="txt">
+        <div class="num"><span>05 / 06</span></div>
+        <h3>The K.O. II&#x27;s memory, on your phone.</h3>
+        <p class="lead">Every sample on the K.O. II, in order, plus a copy that comes with you.</p>
+        <p class="short">Your samples on your phone, with or without the K.O. II. Sync both ways and record whole sessions.</p>
+        <ul><li>All your samples, grouped by hundreds: listen on your phone, rename, move, delete, one or many at a time.</li><li>A copy of your sounds lives on your phone: browse it without the K.O. II, and add new files while you&#x27;re out.</li><li>Sync both ways, K.O. II to phone or phone to K.O. II, confirming each difference.</li><li>Send many files at once; back up everything in one zip and restore it.</li><li>See how much memory is used.</li><li>Record a session: the K.O. II&#x27;s audio over USB, for many minutes, to save or share.</li></ul>
+        <p class="made"><b>Made for</b> leaving the house with your whole sound library and coming back with more.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-files.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <article class="card c-app">
+      <button class="spine" type="button" data-i="5" aria-label="Go to The App"><span class="sn">06</span><span class="st" role="heading" aria-level="2">The App</span></button>
+      <div class="txt">
+        <div class="num"><span>06 / 06</span></div>
+        <h3>Pay once. Keep it.</h3>
+        <p class="lead">One purchase. No subscription, no account, no ads, no tracking. It doesn&#x27;t use the internet: your files stay on your phone.</p>
+        <p class="short">Pay once: no subscription, account, ads or internet. You need an Android phone with USB-C, a data cable and an EP-133 K.O. II.</p>
+        <ul><li>What you need: an Android phone with USB-C, a USB-C data cable (not a charge-only one) and an EP-133 K.O. II (tested with firmware 2.5).</li><li>Made for the EP-133 K.O. II only: it does not work with the EP-40 Riddim or the EP-1320 Medieval.</li><li>Safe by design: a safety copy before every write, a check after.</li><li>Six colour themes, and a MIDI console if you like to see the messages.</li><li>Android first, iPhone later.</li></ul>
+        <p class="made"><b>Made for</b> musicians who want a tool, not a service.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="shot has-img"><img src="assets/shot-app.webp" alt="" width="780" height="1688" decoding="async"></div>
+      </div>
+    </article>
+
+    <nav class="progress" id="progress" aria-hidden="true" style="pointer-events:auto"><span>Live</span><span>Lab</span><span>Patterns</span><span>Projects</span><span>Files</span><span>The App</span></nav>
   </div>
 </section>
 
@@ -261,14 +322,14 @@
   function render() {
     const wide = innerWidth > 760;
     const sp = parseFloat(getComputedStyle(deck).getPropertyValue('--spine')) || 76;
-    const shift = Math.min(shown, cards.length - 1, 3) * sp / 2; // keeps the whole pile centred
+    const shift = Math.min(shown, cards.length - 1) * sp / 2; // keeps the whole pile centred
     cards.forEach((c, i) => {
       const l = shown - i; // < 0: still to come, 0..: settled and being covered
       let x = 0, dim = 0;
       if (l < -1) x = 110;                                  // waiting off-screen right
       else if (l < 0) x = -l * 110;                         // sliding in from the right
       else dim = Math.min(l, 3) * 0.14;                     // covered pages dim a little
-      const back = l > 0 ? -Math.min(l, 3) * sp : 0;        // each older page shows its title strip
+      const back = l > 0 ? -Math.min(l, cards.length - 1) * sp : 0;        // each older page shows its title strip
       c.style.transform = wide
         ? `translate(calc(-50% + ${x}vw + ${back + shift}px), -50%)`
         : `translate(calc(-50% + ${x}vw), calc(-50% + ${back + shift}px))`;

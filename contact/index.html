@@ -104,6 +104,8 @@
 
   footer { display: flex; justify-content: space-between; align-items: end; gap: 12px 28px; flex-wrap: wrap; font: var(--mono-w) 12px/1.6 var(--mono); letter-spacing: .04em; color: var(--dim); }
   footer p { margin: 0; max-width: 560px; }
+  footer .links { display: flex; gap: 22px; }
+  footer a:hover { color: var(--fg); }
   @media (prefers-reduced-motion: reduce) { html, input, textarea, button { transition: none; } }
 </style>
 </head>
@@ -149,7 +151,7 @@
 
 <footer>
   <p>Your message, and your email if you give it, are delivered by email through Web3Forms and used only to reply to you. Nothing else is collected.</p>
-  <a href="../">← gadlele.com</a>
+  <nav class="links"><a href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">Ko-fi ↗</a><a href="../">← gadlele.com</a></nav>
 </footer>
 
 <script>

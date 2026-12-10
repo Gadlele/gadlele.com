@@ -5,62 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact – gadlele</title>
 <meta name="description" content="Write to gadlele about 1001 Tracker, the FM-1 instruments, Kollab or anything else.">
-<meta name="theme-color" content="#0c0c0d">
+<meta name="theme-color" content="#0c0c0d" id="tc">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&family=Syne:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&family=Syne:wght@600;700&family=Inter:wght@400;600&family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0c0c0d; --fg: #f3efe6; --dim: #8b877f; --line: #2a2a2c; --c: #f3efe6; }
+  /* When a project is chosen the page takes on the colours and type of that project's own site. */
+  @property --bg  { syntax: '<color>'; inherits: true; initial-value: #0c0c0d; }
+  @property --fg  { syntax: '<color>'; inherits: true; initial-value: #f3efe6; }
+  @property --dot { syntax: '<color>'; inherits: true; initial-value: #2b2b2e; }
+  :root {                         /* something else: the home */
+    --bg: #0c0c0d; --fg: #f3efe6; --dim: #8b877f; --faint: #5e5b56; --line: #2a2a2c; --field: rgba(20,20,22,.92);
+    --c: #f3efe6; --btn: #f3efe6; --btn-fg: #0c0c0d; --btn-hover: #ffffff; --err: #ff8a7a; --dot: #2b2b2e;
+    --r-field: 0px; --r-btn: 0px;
+    --title: "Space Grotesk", system-ui, sans-serif; --title-w: 500; --title-ls: -.035em;
+    --body: "Space Grotesk", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace; --mono-w: 400;
+    --stripe: transparent;
+  }
+  :root[data-theme="1001tracker"] {  /* 1001 Tracker: cream, plum and cinema red */
+    --bg: #f5ead9; --fg: #1d1428; --dim: #6b5f6f; --faint: #9a8f99; --line: #e6d8c2; --field: #fff8ee;
+    --c: #e0283f; --btn: #e0283f; --btn-fg: #f5ead9; --btn-hover: #1d1428; --err: #b3261e; --dot: #f5ead9;
+    --r-field: 14px; --r-btn: 999px;
+    --title: "Syne", sans-serif; --title-w: 700; --title-ls: -.02em;
+    --body: "Inter", system-ui, sans-serif; --mono: "Inter", system-ui, sans-serif; --mono-w: 600;
+  }
+  :root[data-theme="fm1"] {          /* FM-1 instruments: the quiet hub, light or dark like the device */
+    --bg: #e9e8e4; --fg: #1d1e22; --dim: #5d5f66; --faint: #8d8f95; --line: #c9c7c0; --field: #f6f5f2;
+    --c: #1d1e22; --btn: #1d1e22; --btn-fg: #e9e8e4; --btn-hover: #1d1e22; --err: #b3261e; --dot: #e9e8e4;
+    --r-field: 6px; --r-btn: 4px;
+    --title: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; --title-w: 700; --title-ls: -.01em;
+    --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --mono-w: 400;
+    --stripe: linear-gradient(90deg, #3af3ff 0 25%, #ffb547 0 50%, #cfd8ff 0 75%, #f07a9c 0);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="fm1"] { --bg: #121317; --fg: #ecebe7; --dim: #9a9ca4; --faint: #6b6d74; --line: #2c2e35; --field: #1a1b20;
+      --c: #ecebe7; --btn: #ecebe7; --btn-fg: #121317; --btn-hover: #ecebe7; --err: #ff8a7a; --dot: #121317; }
+  }
+  :root[data-theme="kollab"] {       /* Kollab: graphite and K.O. II orange */
+    --bg: #1d1e20; --fg: #f2f2f0; --dim: #a9abb0; --faint: #6f7176; --line: #3b3c40; --field: #2c2d30;
+    --c: #ff5f1f; --btn: #ff5f1f; --btn-fg: #1d1e20; --btn-hover: #f2f2f0; --err: #ff8a7a; --dot: #1d1e20;
+    --r-field: 0px; --r-btn: 0px;
+    --title: "Space Grotesk", system-ui, sans-serif; --title-w: 700; --title-ls: -.03em;
+    --body: "Space Grotesk", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace; --mono-w: 400;
+  }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); }
-  /* the same quiet grid of dots as the home */
-  body { font: 400 15px/1.45 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  html { transition: --bg .55s ease, --fg .55s ease, --dot .55s ease; }
+  body { font: 400 15px/1.45 var(--body); -webkit-font-smoothing: antialiased;
          min-height: 100vh; min-height: 100svh; padding: clamp(20px, 3.4vw, 44px);
-         display: grid; grid-template-rows: auto 1fr auto; gap: 32px;
-         background-image: radial-gradient(circle, #2b2b2e 1px, transparent 1.4px); background-size: 22px 22px; background-attachment: fixed; }
+         display: grid; grid-template-rows: auto 1fr auto; gap: 32px; position: relative;
+         background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size: 22px 22px; background-attachment: fixed; }
+  /* FM-1: the four firmware colours along the top, as under each screen on its site */
+  body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 4px; background: var(--stripe); }
   a { color: inherit; text-decoration: none; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; font: 400 12px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font: var(--mono-w) 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
   .top a:hover { color: var(--fg); }
   .top .name { font: 600 22px/1 "Syne", sans-serif; letter-spacing: -.01em; text-transform: none; color: var(--fg); }
 
-  main { display: grid; gap: 30px; width: 100%; max-width: 600px; align-content: end; }
+  main { display: grid; gap: 30px; width: 100%; max-width: 520px; align-content: end; }
+  .label { font: var(--mono-w) 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }
 
-  /* the projects: tabs on top of the message box */
-  .f { display: grid; gap: 10px; }
-  .box { border: 1px solid var(--line); background: rgba(20,20,22,.92); transition: border-color .2s; }
-  .box:focus-within { border-color: var(--c); }
-  .pick { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  /* the projects, as on the home: pick one */
+  .pick { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   .pick input { position: absolute; opacity: 0; pointer-events: none; }
-  .pick label { display: inline-flex; align-items: baseline; gap: 7px; padding: 11px 14px; cursor: pointer; color: var(--dim); transition: color .2s, background .2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-  .pick label:hover { color: var(--fg); }
-  .pick .n { font: 400 11px/1 "Space Mono", monospace; opacity: .7; }
-  .pick .t { font: 500 14px/1 "Space Grotesk", sans-serif; }
-  .pick input:checked + label { color: var(--c); border-bottom-color: var(--c); }
-  .pick input:focus-visible + label { outline: 2px solid var(--fg); outline-offset: -2px; }
-  .box textarea { border: 0; background: transparent; }
-  .box textarea:focus { outline: none; }
+  .pick label { display: grid; grid-template-columns: 2.6em auto; align-items: baseline; padding: 4px 0; cursor: pointer; opacity: .38; transition: opacity .3s, color .3s; width: max-content; max-width: 100%; }
+  .pick label:hover { opacity: .6; }
+  .pick .n { font: var(--mono-w) 12px/1 var(--mono); color: var(--dim); }
+  .pick .t { font: var(--title-w) clamp(19px, 1.7vw, 23px)/1.1 var(--title); letter-spacing: var(--title-ls); }
+  .pick .d { grid-column: 2; font: var(--mono-w) 12px/1.3 var(--mono); color: var(--dim); letter-spacing: .04em; margin-top: 4px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s, opacity .35s; }
+  .pick input:checked + label { opacity: 1; color: var(--c); }
+  .pick input:checked + label .d { max-height: 3em; opacity: 1; }
+  .pick input:focus-visible + label { outline: 2px solid var(--fg); outline-offset: 4px; }
 
   form { display: grid; gap: 20px; }
-  label.f > span, .f > .label { font: 400 12px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
-  label.f small { font: inherit; text-transform: none; letter-spacing: 0; color: #5e5b56; margin-left: 6px; }
-  input[type=email], textarea { width: 100%; background: rgba(20,20,22,.92); color: var(--fg); border: 1px solid var(--line); border-radius: 0; padding: 13px 14px; font: inherit; transition: border-color .2s; }
+  label.f { display: grid; gap: 10px; }
+  label.f > span { font: var(--mono-w) 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  label.f small { font: inherit; text-transform: none; letter-spacing: 0; color: var(--faint); margin-left: 6px; }
+  input[type=email], textarea { width: 100%; background: var(--field); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-field); padding: 13px 14px; font: inherit;
+         transition: border-color .2s, background-color .55s, border-radius .55s; }
+  ::placeholder { color: var(--faint); opacity: 1; }
   textarea { min-height: 180px; resize: vertical; }
   input[type=email]:focus, textarea:focus { outline: none; border-color: var(--c); }
   .hp { display: none; }
   .send { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: var(--fg); color: var(--bg); font-weight: 700; transition: background .3s, opacity .2s; }
-  button:hover { background: var(--c); }
+  button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: var(--r-btn);
+           background: var(--btn); color: var(--btn-fg); font: 700 15px/1.2 var(--body); transition: background-color .3s, color .3s, border-radius .55s, opacity .2s, box-shadow .2s; }
+  button:hover { background: var(--btn-hover); color: var(--bg); }
+  :root:not([data-theme]) button:hover, :root[data-theme="fm1"] button:hover { color: var(--btn-fg); }
+  :root[data-theme="fm1"] button:hover { box-shadow: inset 0 -3px 0 #f07a9c; }
   button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   button[disabled] { opacity: .5; cursor: default; }
   .status { margin: 0; color: var(--dim); }
-  .status.ok { color: #6ff2d0; } .status.err { color: #ff8a7a; }
+  .status.ok { color: var(--fg); } .status.err { color: var(--err); }
 
-  footer { display: flex; justify-content: space-between; align-items: end; gap: 12px 28px; flex-wrap: wrap; font: 400 12px/1.6 "Space Mono", monospace; letter-spacing: .04em; color: var(--dim); }
+  footer { display: flex; justify-content: space-between; align-items: end; gap: 12px 28px; flex-wrap: wrap; font: var(--mono-w) 12px/1.6 var(--mono); letter-spacing: .04em; color: var(--dim); }
   footer p { margin: 0; max-width: 560px; }
-
+  @media (prefers-reduced-motion: reduce) { html, input, textarea, button { transition: none; } }
 </style>
 </head>
 <body>
@@ -70,29 +114,31 @@
 </header>
 
 <main>
+  <section>
+    <p class="label">Write to me about</p>
+    <fieldset class="pick" form="contact">
+      <legend class="label" hidden>Project</legend>
+      <input type="radio" name="project" form="contact" id="p-1001" value="1001 Tracker" data-key="1001tracker">
+      <label for="p-1001"><span class="n">01</span><span class="t">1001 Tracker</span><span class="d">a bug, a wrong or missing film, an idea</span></label>
+      <input type="radio" name="project" form="contact" id="p-fm1" value="FM-1 instruments" data-key="fm1">
+      <label for="p-fm1"><span class="n">02</span><span class="t">FM-1 instruments</span><span class="d">Fantasma, Golana, COSMOS or DICE</span></label>
+      <input type="radio" name="project" form="contact" id="p-kollab" value="Kollab" data-key="kollab">
+      <label for="p-kollab"><span class="n">03</span><span class="t">Kollab</span><span class="d">the phone app for the EP-133 K.O. II</span></label>
+      <input type="radio" name="project" form="contact" id="p-other" value="Something else" data-key="other" checked>
+      <label for="p-other"><span class="n">04</span><span class="t">Something else</span><span class="d">anything at all</span></label>
+    </fieldset>
+  </section>
+
   <form id="contact" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="af1ccb89-af88-41ac-941d-785ef53b7ff4">
     <input type="hidden" name="subject" id="subject" value="gadlele.com – message">
     <input type="hidden" name="from_name" value="gadlele.com/contact">
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="f">
-      <span class="label" id="about">Write to me about</span>
-      <div class="box">
-        <div class="pick" role="radiogroup" aria-labelledby="about">
-          <input type="radio" name="project" id="p-1001" value="1001 Tracker" data-key="1001tracker" data-color="#e0283f">
-          <label for="p-1001"><span class="n">01</span><span class="t">1001 Tracker</span></label>
-          <input type="radio" name="project" id="p-fm1" value="FM-1 instruments" data-key="fm1" data-color="#6ff2d0">
-          <label for="p-fm1"><span class="n">02</span><span class="t">FM-1 instruments</span></label>
-          <input type="radio" name="project" id="p-kollab" value="Kollab" data-key="kollab" data-color="#ffb84d">
-          <label for="p-kollab"><span class="n">03</span><span class="t">Kollab</span></label>
-          <input type="radio" name="project" id="p-other" value="Something else" data-key="other" data-color="#f3efe6" checked>
-          <label for="p-other"><span class="n">04</span><span class="t">Something else</span></label>
-        </div>
-        <textarea name="message" id="message" required maxlength="5000" aria-label="Message" placeholder="What's on your mind?"></textarea>
-      </div>
-    </div>
     <label class="f"><span>Your email <small>optional, only if you'd like a reply</small></span>
       <input type="email" name="email" autocomplete="email" maxlength="200">
+    </label>
+    <label class="f"><span>Message</span>
+      <textarea name="message" id="message" required maxlength="5000" placeholder="What's on your mind?"></textarea>
     </label>
     <div class="send">
       <button type="submit">Send message <span aria-hidden="true">↗</span></button>
@@ -123,7 +169,10 @@
     const r = radios.find(x => x.checked);
     subject.value = `${r.value} – message from gadlele.com`;
     msg.placeholder = hints[r.dataset.key];
-    document.documentElement.style.setProperty('--c', r.dataset.color);
+    const root = document.documentElement;
+    if (r.dataset.key === 'other') delete root.dataset.theme; else root.dataset.theme = r.dataset.key;
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    document.getElementById('tc').content = { '1001tracker': '#f5ead9', fm1: dark ? '#121317' : '#e9e8e4', kollab: '#1d1e20' }[r.dataset.key] || '#0c0c0d';
   };
   // ?project=1001tracker, fm1 or kollab chooses the project when you arrive from its page
   const pre = radios.find(x => x.dataset.key === new URLSearchParams(location.search).get('project'));
@@ -143,7 +192,7 @@
       if (!res.ok || !data.success) throw new Error(data.message || res.status);
       form.reset(); update();
       status.className = 'status ok';
-      status.textContent = 'Thank you! Your message has been sent.';
+      status.textContent = '✓ Thank you! Your message has been sent.';
     } catch (err) {
       status.className = 'status err';
       status.textContent = 'Sorry, the message could not be sent. Please try again in a moment.';

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – gadlele</title>
+<meta name="description" content="Write to gadlele about 1001 Tracker, KOllab or the FM-1 firmware.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&family=Syne:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0c0c0d; --fg: #f3efe6; --dim: #8b877f; --line: #2a2a2c; --c: #f3efe6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font: 400 16px/1.5 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100svh;
+         display: grid; grid-template-rows: auto 1fr auto; padding: clamp(18px, 3vw, 36px); }
+  a { color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font: 400 12px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+  .top a { text-decoration: none; } .top a:hover { color: var(--fg); }
+  .top .name { font: 600 22px/1 "Syne", sans-serif; text-transform: none; letter-spacing: -.01em; color: var(--fg); }
+  main { width: 100%; max-width: 620px; margin: 0 auto; padding: clamp(40px, 9vh, 96px) 0 48px; }
+  h1 { margin: 0 0 14px; font: 500 clamp(44px, 8vw, 84px)/.95 "Space Grotesk", sans-serif; letter-spacing: -.045em; }
+  h1 i { font-style: normal; color: var(--c); transition: color .3s; }
+  .lead { margin: 0 0 36px; color: var(--dim); max-width: 520px; }
+  fieldset { border: 0; margin: 0 0 26px; padding: 0; }
+  legend, label > span.l { display: block; font: 400 12px/1 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick label { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); cursor: pointer; font-weight: 500; transition: border-color .2s, background .2s; }
+  .pick label::before { content: ""; width: 9px; height: 9px; background: var(--dot); }
+  .pick label:hover { border-color: #4a4a4d; }
+  .pick input:checked + label { border-color: var(--dot); background: color-mix(in srgb, var(--dot) 12%, transparent); }
+  .pick input:focus-visible + label { outline: 2px solid var(--fg); outline-offset: 2px; }
+  label.f { display: block; margin-bottom: 22px; }
+  label.f small { font: inherit; text-transform: none; letter-spacing: 0; color: #5e5b56; margin-left: 6px; }
+  input[type=email], textarea { width: 100%; background: #141416; color: var(--fg); border: 1px solid var(--line); border-radius: 0; padding: 13px 14px; font: inherit; }
+  textarea { min-height: 170px; resize: vertical; }
+  input[type=email]:focus, textarea:focus { outline: none; border-color: var(--c); }
+  .hp { display: none; }
+  button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: var(--fg); color: var(--bg); font-weight: 700; transition: background .3s, opacity .2s; }
+  button:hover { background: var(--c); }
+  button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  button[disabled] { opacity: .5; cursor: default; }
+  .status { min-height: 1.5em; margin: 16px 0 0; color: var(--dim); }
+  .status.ok { color: #6ff2d0; } .status.err { color: #ff8a7a; }
+  .note { margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+  footer { font: 400 12px/1.6 "Space Mono", monospace; letter-spacing: .04em; color: var(--dim); display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="../">gadlele</a>
+  <a href="mailto:hello@gadlele.com">hello@gadlele.com</a>
+</header>
+<main>
+  <h1>Write to me<i>.</i></h1>
+  <p class="lead">A bug, a question, an idea for one of my projects? Pick the project and write here: the message comes straight to me.</p>
+  <form id="contact" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="af1ccb89-af88-41ac-941d-785ef53b7ff4">
+    <input type="hidden" name="subject" id="subject" value="gadlele.com – message">
+    <input type="hidden" name="from_name" value="gadlele.com/contact">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset>
+      <legend>About</legend>
+      <div class="pick">
+        <input type="radio" name="project" id="p-1001" value="1001 Tracker" data-key="1001tracker"><label for="p-1001" style="--dot:#e0283f">1001 Tracker</label>
+        <input type="radio" name="project" id="p-kollab" value="KOllab" data-key="kollab"><label for="p-kollab" style="--dot:#ff5f1f">KOllab</label>
+        <input type="radio" name="project" id="p-fm1" value="FM-1 firmware" data-key="fm1"><label for="p-fm1" style="--dot:#6ff2d0">FM-1 firmware</label>
+        <input type="radio" name="project" id="p-other" value="Something else" data-key="other" checked><label for="p-other" style="--dot:#8b877f">Something else</label>
+      </div>
+    </fieldset>
+    <label class="f"><span class="l">Your email <small>optional, only if you'd like a reply</small></span>
+      <input type="email" name="email" autocomplete="email" maxlength="200">
+    </label>
+    <label class="f"><span class="l">Message</span>
+      <textarea name="message" id="message" required maxlength="5000" placeholder="What's on your mind?"></textarea>
+    </label>
+    <button type="submit">Send message <span aria-hidden="true">↗</span></button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">Your message, and your email if you give it, are delivered by email through Web3Forms and used only to reply to you. Nothing else is collected.</p>
+</main>
+<footer>
+  <a href="../">gadlele.com</a>
+  <a href="../1001tracker/">1001 Tracker</a>
+  <a href="../kollab/">KOllab</a>
+  <a href="https://gadlele.github.io/">FM-1 firmware</a>
+</footer>
+<script>
+(() => {
+  const form = document.getElementById('contact');
+  const status = document.getElementById('status');
+  const subject = document.getElementById('subject');
+  const msg = document.getElementById('message');
+  const colors = { '1001tracker': '#e0283f', kollab: '#ff5f1f', fm1: '#6ff2d0', other: '#f3efe6' };
+  const hints = {
+    '1001tracker': 'A bug, a wrong or missing film, an idea for the app…',
+    kollab: 'A bug, a question about the K.O. II, an idea for the app…',
+    fm1: 'Which firmware (Fantasma, Golana, COSMOS, DICE) and what happened…',
+    other: "What's on your mind?",
+  };
+  const radios = [...form.querySelectorAll('input[name=project]')];
+  const update = () => {
+    const r = radios.find(x => x.checked);
+    subject.value = `${r.value} – message from gadlele.com`;
+    msg.placeholder = hints[r.dataset.key];
+    document.documentElement.style.setProperty('--c', colors[r.dataset.key]);
+  };
+  // ?project=kollab (or 1001tracker, fm1) chooses the project when you arrive from its page
+  const want = new URLSearchParams(location.search).get('project');
+  const pre = radios.find(x => x.dataset.key === want);
+  if (pre) pre.checked = true;
+  radios.forEach(r => r.addEventListener('change', update));
+  update();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    status.className = 'status';
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || res.status);
+      form.reset(); if (pre) pre.checked = true; update();
+      status.className = 'status ok';
+      status.textContent = 'Thank you! Your message has been sent.';
+    } catch (err) {
+      status.className = 'status err';
+      status.innerHTML = 'Sorry, the message could not be sent. Please try again in a moment, or write to <a href="mailto:hello@gadlele.com">hello@gadlele.com</a>.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<script data-goatcounter="https://gadlele.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

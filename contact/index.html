@@ -9,9 +9,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&family=Syne:wght@600;700&family=Inter:wght@400;600&family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   /* When a project is chosen the page takes on the colours and type of that project's own site. */
   @property --bg  { syntax: '<color>'; inherits: true; initial-value: #0c0c0d; }
@@ -104,6 +102,7 @@
 
   footer { display: flex; justify-content: space-between; align-items: end; gap: 12px 28px; flex-wrap: wrap; font: var(--mono-w) 12px/1.6 var(--mono); letter-spacing: .04em; color: var(--dim); }
   footer p { margin: 0; max-width: 560px; }
+  footer p a { text-decoration: underline; text-underline-offset: 3px; }
   footer .links { display: flex; gap: 22px; }
   footer a:hover { color: var(--fg); }
   @media (prefers-reduced-motion: reduce) { html, input, textarea, button { transition: none; } }
@@ -150,7 +149,7 @@
 </main>
 
 <footer>
-  <p>Your message, and your email if you give it, are delivered by email through Web3Forms and used only to reply to you. Nothing else is collected.</p>
+  <p>Your message, and your email if you give it, are delivered by email through Web3Forms (based in India) and used only to reply to you. Nothing else is collected. <a href="../privacy/">Privacy</a></p>
   <nav class="links"><a href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">Ko-fi ↗</a><a href="../">← gadlele.com</a></nav>
 </footer>
 

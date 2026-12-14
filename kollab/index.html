@@ -47,7 +47,7 @@
   .hero .scroll { z-index: 1; }
 
   /* The carousel: pages slide in from the right and pile up on top of each other */
-  .deck { position: relative; height: calc(var(--n) * 100vh); }
+  .deck { position: relative; height: calc((var(--n) + .8) * 100vh); } /* +.8: the last sheet stays a while before the page moves on */
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .deck { --spine: 64px; }
   .card {
@@ -306,7 +306,7 @@
   let shown = 0, target = 0, t0 = performance.now();
 
   function progress() {
-    const r = deck.getBoundingClientRect(), span = deck.offsetHeight - innerHeight;
+    const r = deck.getBoundingClientRect(), span = deck.offsetHeight - innerHeight * 1.8; // the last .8 screen is the pause
     return Math.min(1, Math.max(0, -r.top / span)) * (cards.length - 1);
   }
 
@@ -333,7 +333,7 @@
 
   // a title strip takes you back to its page
   const goTo = i => {
-    const span = deck.offsetHeight - innerHeight;
+    const span = deck.offsetHeight - innerHeight * 1.8;
     scrollTo({ top: deck.offsetTop + span * i / (cards.length - 1), behavior: reduce ? 'auto' : 'smooth' });
   };
   deck.querySelectorAll('.spine').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.i)));

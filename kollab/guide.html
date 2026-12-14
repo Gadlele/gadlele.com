@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide &amp; help – KOllab</title>
+<meta name="description" content="How to connect the EP-133 K.O. II to your phone with KOllab: cables, MIDI settings, ten step-by-step tutorials and troubleshooting.">
+<meta name="theme-color" content="#1d1e20">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --bg: #1d1e20; --ink: #2c2d30; --surface: #f2f2f0; --gray: #c8c9cb; --orange: #ff5f1f; --muted: #6a6b6f; --muted-dark: #a9abb0;
+          --sans: "Space Grotesk", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body { margin: 0; background: var(--surface); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-inline: 24px; }
+  .narrow { max-width: 760px; }
+
+  header.bar { background: var(--bg); color: var(--surface); padding-block: 20px; }
+  header.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  header.bar a.home { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 18px; }
+  header.bar img { width: 36px; height: 36px; }
+  header.bar b { color: var(--orange); }
+  header.bar nav { font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-dark); display: flex; gap: 18px; }
+  header.bar nav a { text-decoration: none; }
+  header.bar nav a:hover { color: var(--surface); }
+
+  .intro { background: var(--bg); color: var(--surface); padding-block: 40px 64px; border-bottom: 6px solid var(--orange); }
+  .intro h1 { margin: 0 0 16px; font: 700 clamp(48px, 10vw, 112px)/.9 var(--sans); letter-spacing: -.05em; }
+  .intro h1 span { color: var(--orange); }
+  .intro p { margin: 0; max-width: 560px; color: var(--muted-dark); font-size: 19px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .jump a { font: 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 12px; border: 1px solid #45474b; color: var(--muted-dark); }
+  .jump a:hover { border-color: var(--orange); color: var(--orange); }
+  .jump a.hot { border-color: var(--orange); color: var(--orange); }
+
+  section { padding-block: 64px; }
+  h2 { margin: 0 0 8px; font: 700 clamp(34px, 6vw, 56px)/1 var(--sans); letter-spacing: -.035em; }
+  h2 + .sub { margin: 0 0 32px; color: var(--muted); }
+  .kicker { color: var(--orange); margin-bottom: 10px; display: block; font-weight: 700; }
+
+  /* Before you start */
+  #start { background: var(--gray); }
+  .first { background: var(--bg); color: var(--surface); padding: 22px 24px; margin-bottom: 28px; border-left: 6px solid var(--orange); font-size: 19px; font-weight: 500; }
+  .req { display: grid; grid-template-columns: 200px 1fr; gap: 6px 24px; padding: 20px 0; border-top: 1px solid rgba(0,0,0,.15); }
+  .req h3 { margin: 0; font: 700 13px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .req p { margin: 0 0 8px; } .req p:last-child { margin: 0; }
+  .req ul { margin: 0; padding-left: 20px; } .req li { margin-bottom: 8px; }
+
+  /* Tutorials */
+  .toc { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .toc a { display: flex; gap: 14px; align-items: baseline; padding: 14px 16px; background: #fff; text-decoration: none; font-weight: 500; line-height: 1.3; height: 100%; border: 1px solid transparent; }
+  .toc a:hover { border-color: var(--orange); }
+  .toc span { font: 700 12px var(--mono); color: var(--orange); }
+  .tut { padding-top: 56px; margin-top: 56px; border-top: 2px solid var(--ink); }
+  .tut-head .mono { color: var(--orange); font-weight: 700; }
+  .tut h3 { margin: 4px 0 20px; font: 700 clamp(26px, 4vw, 38px)/1.1 var(--sans); letter-spacing: -.025em; }
+  figure { margin: 0 0 28px; }
+  figure img { width: 100%; height: auto; display: block; box-shadow: 0 20px 40px -24px rgba(0,0,0,.45); }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 24px; max-width: 760px; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 14px 48px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; display: grid; place-items: center;
+                      background: var(--ink); color: var(--surface); font: 700 13px var(--mono); }
+  .tip { max-width: 760px; margin: 0 0 12px; padding: 16px 20px; background: #fff; border-left: 6px solid var(--orange); }
+  .tip .mono { color: var(--orange); font-weight: 700; display: block; margin-bottom: 4px; }
+  .tip p { margin: 0; }
+  .more { display: inline-block; margin-top: 12px; text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
+  .more:hover { color: var(--orange); }
+
+  /* Troubleshooting */
+  #help { background: var(--bg); color: var(--surface); }
+  #help h2 + .sub { color: var(--muted-dark); }
+  details { border-top: 1px solid #3a3b3f; }
+  details:last-of-type { border-bottom: 1px solid #3a3b3f; }
+  summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative; font-weight: 500; font-size: 19px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 700 22px var(--mono); color: var(--orange); }
+  details[open] summary::after { content: "–"; }
+  summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  details p { margin: 0 0 20px; color: #d6d7d9; max-width: 760px; }
+  .contact { margin-top: 40px; color: var(--muted-dark); }
+  .btn { display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: #1d1e20; text-decoration: none; margin-top: 14px;
+         font: 700 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 16px 20px; }
+  .btn:hover { background: var(--surface); }
+
+  footer { background: var(--bg); color: var(--gray); padding-block: 28px 40px; font-size: 14px; border-top: 1px solid #333438; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--surface); font-weight: 500; margin-bottom: 10px; }
+  footer a { text-decoration: none; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .req { grid-template-columns: 1fr; }
+    header.bar nav { display: none; }
+    section { padding-block: 48px; }
+    .tut { padding-top: 40px; margin-top: 40px; }
+    figure { margin-inline: -24px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="home" href="./"><img src="assets/icon.png" alt=""><span>K<b>O</b>llab</span></a>
+  <nav><a href="#start">Before you start</a><a href="#tutorials">Tutorials</a><a href="#help">Troubleshooting</a></nav></div></header>
+
+<div class="intro"><div class="wrap">
+  <span class="mono kicker">Guide &amp; help</span>
+  <h1>How to use K<span>O</span>llab</h1>
+  <p>Connect the K.O. II once, then learn the app one small step at a time. Every tutorial takes a few minutes.</p>
+  <div class="jump"><a class="hot" href="#start">1 · Before you start</a><a href="#tutorials">2 · Tutorials</a><a href="#help">3 · Troubleshooting</a></div>
+</div></div>
+
+<section id="start"><div class="wrap narrow">
+  <span class="mono kicker">Read this first</span>
+  <h2>Before you start</h2>
+  <p class="sub">Phone, cable and K.O. II settings.</p>
+  <div class="first">KOllab talks to the K.O. II over a USB cable. Check these once and everything else just works.</div>
+  <div class="req"><h3>Your K.O. II</h3><div><p>KOllab works only with the EP-133 K.O. II (not the EP-40 Riddim or the EP-1320 Medieval). It is tested with firmware 2.5: update it from <a href="https://teenage.engineering/downloads/ep-133" rel="noopener">teenage.engineering</a> if yours is older. Batteries in the K.O. II help keep the link steady.</p></div></div>
+<div class="req"><h3>Your phone</h3><div><p>Android 7 or later (the phone must support USB OTG, almost all do). iPhone with iOS 15 or later.</p></div></div>
+<div class="req"><h3>The cable</h3><div><ul><li><b>USB-C phone</b> (Android or iPhone 15 and later): a USB-C to USB-C <b>data</b> cable. Many cables that come with chargers only charge: if the K.O. II does not appear, try another cable first.</li><li><b>iPhone with a Lightning port</b>: Apple's <b>Lightning to USB Camera Adapter</b> or <b>Lightning to USB 3 Camera Adapter</b> (with its charger plugged in), or another powered adapter, plus a USB cable to the K.O. II. A USB-C ↔ Lightning cable alone does <b>not</b> work. Generic OTG adapters can stop during long transfers (backups, sync).</li></ul></div></div>
+<div class="req"><h3>MIDI settings on the K.O. II</h3><div><p>Hold <b>SHIFT</b> and press <b>ERASE</b> for the system settings, then type the code on the number keys:</p><ul><li><b>110</b> — factory MIDI channel. The Live pages for groups A–D use it.</li><li><b>102</b> — MIDI clock out. The app then knows when the K.O. II plays and at what tempo, so the pads light up at the right moment. (100 turns it off.)</li></ul></div></div>
+<div class="req"><h3>First connection</h3><div><p>Plug in the cable, then open KOllab. On Android, allow USB access when the phone asks. The small square at the top of Live turns <b>green</b> next to "K.O. II" when it is connected.</p></div></div>
+<div class="req"><h3>Your data is safe</h3><div><p>The app writes to the K.O. II only when you ask. Before it replaces a project it saves a copy on the phone, and it reads back every sound and project it sends to check it. On your first day, make a full backup anyway: <b>Files → Full backup</b>.</p></div></div>
+</div></section>
+
+<section id="tutorials"><div class="wrap">
+  <span class="mono kicker">Step by step</span>
+  <h2>Tutorials</h2>
+  <p class="sub">Button and menu names are the ones in the app.</p>
+  <ol class="toc">
+<li><a href="#t1"><span>01</span>Connect the K.O. II and take your sounds with you</a></li>
+<li><a href="#t2"><span>02</span>Play live from the phone</a></li>
+<li><a href="#t3"><span>03</span>Make a chord page</a></li>
+<li><a href="#t4"><span>04</span>Build your own controller page</a></li>
+<li><a href="#t5"><span>05</span>Make a pattern from scratch</a></li>
+<li><a href="#t6"><span>06</span>Compose away from home, send it at home</a></li>
+<li><a href="#t7"><span>07</span>Shape a sample in the Lab and send it</a></li>
+<li><a href="#t8"><span>08</span>Slice a loop onto pads</a></li>
+<li><a href="#t9"><span>09</span>Back up and restore</a></li>
+<li><a href="#t10"><span>10</span>Record a session</a></li>
+  </ol>
+
+<article class="tut" id="t1">
+  <div class="tut-head"><span class="mono">Tutorial 01</span><h3>Connect the K.O. II and take your sounds with you</h3></div>
+  <figure><a href="assets/guide/01_connect_sync.webp" title="Open the full image"><img src="assets/guide/01_connect_sync.webp" alt="KOllab screens for: Connect the K.O. II and take your sounds with you" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Connect the K.O. II with the right cable (see <a href="#start"><i>Before you start</i></a>) and open KOllab.</li><li>Open the <b>Device</b> tab: it should say <b>Connected via USB · MIDI in/out</b>. If not, tap <b>Search again</b>.</li><li>Go to <b>Files</b> and tap <b>Read from K.O. II</b>: you see every sample, with the memory used.</li><li>Tap <b>Sync with the K.O. II → From the K.O. II to the phone</b>. Every sample is copied to the phone.</li><li>Stop the K.O. II first (no pattern playing): sync goes faster.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Sync before you leave the house. With the sounds on the phone you can compose patterns, hear them with the real samples and prepare new sounds in the Lab, all without the K.O. II. Back home, sync again or send the project.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p>Make a <b>Full backup</b> now (Files → Full backup): one zip with every project and every sample, to keep wherever you like.</p></aside>
+  <a class="more mono" href="./#files">All Files features →</a>
+</article>
+
+<article class="tut" id="t2">
+  <div class="tut-head"><span class="mono">Tutorial 02</span><h3>Play live from the phone</h3></div>
+  <figure><a href="assets/guide/02_play_live.webp" title="Open the full image"><img src="assets/guide/02_play_live.webp" alt="KOllab screens for: Play live from the phone" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Open the <b>Live</b> tab. The bottom row shows the pages: <b>A</b>, <b>B</b>, <b>C</b>, <b>D</b> (the four K.O. II groups) and <b>Effect</b>.</li><li>Tap a page and play the pads: they are laid out like the K.O. II keypad.</li><li>The two orange knobs are <b>FX X</b> and <b>FX Y</b>: they move the K.O. II effect. The <b>Effect</b> page has a big XY pad for both.</li><li><b>Roll</b> repeats the pad you hold at the rate next to it (1/16, 1/8…). <b>Panic</b> stops every note.</li><li>Tap <b>⋮ → Sound names from the K.O. II</b>: each pad shows the name of its sample.</li><li>Tap the <b>lock</b> for live mode, so you can't change the layout by mistake. Hold the lock to leave it.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>With MIDI clock on (code 102), the pads light up as the K.O. II plays its pattern: you see the beat on the phone.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p><b>Play and tempo from the phone</b> (⋮ menu) starts the K.O. II from the app and sets its tempo.</p></aside>
+  <a class="more mono" href="./#live">All Live features →</a>
+</article>
+
+<article class="tut" id="t3">
+  <div class="tut-head"><span class="mono">Tutorial 03</span><h3>Make a chord page</h3></div>
+  <figure><a href="assets/guide/03_chord_page.webp" title="Open the full image"><img src="assets/guide/03_chord_page.webp" alt="KOllab screens for: Make a chord page" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>In <b>Live</b>, tap <b>⋮ → Add page → Chord page</b>.</li><li>Choose <b>From a scale</b>: pick the <b>Key</b>, the <b>Scale</b> and the <b>Octave</b>. Or choose <b>Your own</b> to build every chord yourself.</li><li>Choose the chord size: <b>3 notes</b>, <b>4 (7th)</b> or <b>5 (9th)</b>, and the <b>Number of chords</b>.</li><li>Set the <b>MIDI channel</b> (for example 2).</li><li>On the K.O. II: pick a sound, put it in <b>keys mode</b> and give it the same MIDI channel (Sound Edit). The chords play with that sound.</li><li>Tap <b>Create</b>. Hold a chord in the dialog to hear it before you create the page.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Turn on <b>Split keyboard</b>: chords on the left, single scale notes on the right, for a melody over the chords. The same channel plays the same sound; a different <b>Notes MIDI channel</b> needs a second sound in keys mode.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p>To change it later: <b>⋮ → Edit chord page</b>.</p></aside>
+  <a class="more mono" href="./#live">All Live features →</a>
+</article>
+
+<article class="tut" id="t4">
+  <div class="tut-head"><span class="mono">Tutorial 04</span><h3>Build your own controller page</h3></div>
+  <figure><a href="assets/guide/04_controller.webp" title="Open the full image"><img src="assets/guide/04_controller.webp" alt="KOllab screens for: Build your own controller page" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>In <b>Live</b>, tap <b>⋮ → Add page → New</b> (an empty page) and give it a name.</li><li>Tap <b>Add</b> and choose a control: <b>Knob</b>, <b>Slider</b>, <b>Button</b>, <b>Pad</b>, <b>XY</b>, <b>LFO</b> or <b>Tilt</b> (moves with the phone).</li><li>In <b>WHAT IT CONTROLS</b>, pick the K.O. II parameter, or use MIDI learn: tap the listen button, then turn a knob or hit a pad on the K.O. II and the control is assigned by itself.</li><li>Choose the <b>MIDI CHANNEL</b>, the <b>COLOUR</b> and the size (<b>WIDTH</b> and <b>HEIGHT</b> in cells).</li><li>Tap <b>Save</b>, then <b>Done editing</b>.</li><li>Save your layout with <b>⋮ → Save layout as…</b>.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>An <b>LFO</b> moves a parameter by itself: tap it to start or stop, drag up or down to change the speed.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p><b>Share layout</b> sends your pages to a friend, who opens them with <b>Import layout</b>.</p></aside>
+  <a class="more mono" href="./#live">All Live features →</a>
+</article>
+
+<article class="tut" id="t5">
+  <div class="tut-head"><span class="mono">Tutorial 05</span><h3>Make a pattern from scratch</h3></div>
+  <figure><a href="assets/guide/05_pattern.webp" title="Open the full image"><img src="assets/guide/05_pattern.webp" alt="KOllab screens for: Make a pattern from scratch" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Open <b>Patterns</b> and tap <b>+ → New project</b>.</li><li>Choose <b>With the sounds of a project…</b> to use real sounds (get a project first with <b>+ → Get from the K.O. II</b>), or <b>Empty</b> (pads play a click until you send it).</li><li>Pick a group (<b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>) and tap squares on the grid to add notes. Hold a note to change velocity, length and ratchet.</li><li>Set <b>Length</b> (bars) and the <b>Grid</b> resolution. Use <b>Double</b> to copy the bars and continue from there.</li><li>Press <b>Play scene 1</b> to hear it on the phone, with the tempo next to it.</li><li>Add movement: under <b>AUTOMATION</b>, pick a parameter (LPF, FX, PAN…) and tap points on the lane. Points are joined by lines.</li><li>When it sounds right: <b>⋮ → Send to the K.O. II</b> and choose an empty project.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Stuck on a blank grid? <b>⋮ → Generate a groove</b> gives you a starting beat. The tempo never changes by itself.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p>Tap the name of a pad to hear it, <b>⋮</b> next to it to <b>Fill</b> it with euclidean rhythms (hits spread as evenly as possible).</p></aside><aside class="tip"><span class="mono">Pro tip</span><p>Changes are saved on the phone automatically. The K.O. II only changes when you send.</p></aside>
+  <a class="more mono" href="./#patterns">All Patterns features →</a>
+</article>
+
+<article class="tut" id="t6">
+  <div class="tut-head"><span class="mono">Tutorial 06</span><h3>Compose away from home, send it at home</h3></div>
+  <figure><a href="assets/guide/06_send_home.webp" title="Open the full image"><img src="assets/guide/06_send_home.webp" alt="KOllab screens for: Compose away from home, send it at home" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>At home: <b>Patterns → + → Get from the K.O. II</b> and choose a project. It is copied to the phone with its sounds.</li><li>Away: open it, change the patterns, add scenes, listen with <b>Play</b>. Everything is saved on the phone.</li><li>Back home: connect the K.O. II, open the project and tap <b>⋮ → Send to the K.O. II</b>.</li><li>Choose the project slot. If it is not empty, a backup is saved on the phone first, then the project is written and checked.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Only want one idea? <b>⋮ → Send scene N into a project…</b> adds a single scene to a project, on the K.O. II or on the phone.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p><b>Song (scenes in a row)</b> chains your scenes; <b>Export audio (WAV)</b> gives you the whole song to share.</p></aside>
+  <a class="more mono" href="./#projects">All Projects features →</a>
+</article>
+
+<article class="tut" id="t7">
+  <div class="tut-head"><span class="mono">Tutorial 07</span><h3>Shape a sample in the Lab and send it</h3></div>
+  <figure><a href="assets/guide/07_lab.webp" title="Open the full image"><img src="assets/guide/07_lab.webp" alt="KOllab screens for: Shape a sample in the Lab and send it" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Open <b>Lab</b> and tap <b>+ → Open audio file</b> (WAV, AIFF, MP3, M4A, FLAC, or the audio of a video), or <b>Record from microphone</b>.</li><li>Press <b>Play</b> and turn on <b>Loop</b>: effects change the sound while it plays.</li><li>Drag on the waveform to select a part, then <b>Edit → Cut</b> to keep only that.</li><li>Open the sections: <b>Level</b> (gain, normalize, compressor), <b>Pitch &amp; time</b> (speed without changing pitch and the other way round, BPM), <b>Color</b> (EQ, saturation, bitcrush), <b>Space &amp; motion</b>.</li><li>Tap <b>Save… → Send to K.O. II</b>, then choose the slot and the name.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Like a chain of effects? <b>Tools → Recipes → Save as a recipe</b> and apply it to the next sound with one tap.</p></aside><aside class="tip"><span class="mono">Pro tip</span><p>K.O. II memory full? <b>Tools → Reduce size</b> trims silence and can halve the space a sound takes.</p></aside>
+  <a class="more mono" href="./#lab">All Lab features →</a>
+</article>
+
+<article class="tut" id="t8">
+  <div class="tut-head"><span class="mono">Tutorial 08</span><h3>Slice a loop onto pads</h3></div>
+  <figure><a href="assets/guide/08_slices.webp" title="Open the full image"><img src="assets/guide/08_slices.webp" alt="KOllab screens for: Slice a loop onto pads" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Open a drum loop in the <b>Lab</b>.</li><li>Tap <b>Edit → Slice hits</b>: the app finds each hit.</li><li>Move the <b>Sensitivity</b>, or use <b>Add cut</b> and <b>Remove cut</b> to fix the pieces.</li><li>Tap <b>Send the N pieces to the K.O. II</b>: each piece goes to its own slot.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Find the tempo first with <b>Pitch &amp; time → BPM</b>: if the loop lasts a whole number of bars, the slices fall right on the beat.</p></aside>
+  <a class="more mono" href="./#lab">All Lab features →</a>
+</article>
+
+<article class="tut" id="t9">
+  <div class="tut-head"><span class="mono">Tutorial 09</span><h3>Back up and restore</h3></div>
+  <figure><a href="assets/guide/09_backup.webp" title="Open the full image"><img src="assets/guide/09_backup.webp" alt="KOllab screens for: Back up and restore" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li><b>Files → Full backup</b>: every project and every sample in one zip. Save it where you like (Drive, Files, email).</li><li>To restore: <b>Files → Restore a backup</b> and pick a .zip, or a .ppak/.pak from the official tool.</li><li>Choose what to restore and where. A project that gets replaced is saved on the phone first.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Back up before every big change, such as a firmware update or a new set.</p></aside>
+  <a class="more mono" href="./#files">All Files features →</a>
+</article>
+
+<article class="tut" id="t10">
+  <div class="tut-head"><span class="mono">Tutorial 10</span><h3>Record a session</h3></div>
+  <figure><a href="assets/guide/10_session.webp" title="Open the full image"><img src="assets/guide/10_session.webp" alt="KOllab screens for: Record a session" width="1440" height="1040" loading="lazy" decoding="async"></a></figure>
+  <ol class="steps"><li>Connect the K.O. II, then <b>Files → Record a session</b>.</li><li>Play: the app records the K.O. II audio over USB.</li><li>Stop, listen, then save or share the recording.</li></ol>
+  <aside class="tip"><span class="mono">Pro tip</span><p>Record your jams: a happy accident is easy to lose.</p></aside>
+  <a class="more mono" href="./#files">All Files features →</a>
+</article>
+</div></section>
+
+<section id="help"><div class="wrap narrow">
+  <span class="mono kicker">When something goes wrong</span>
+  <h2>Troubleshooting</h2>
+  <p class="sub">The most common problems and how to fix them.</p>
+  <details><summary>The K.O. II does not appear.</summary><p>Try another cable: many only charge. On Android, allow USB access when the phone asks (if you said no, unplug and plug in again). On an iPhone with a Lightning port you need Apple's camera adapter or a powered one. Then open <b>Device → Search again</b>.</p></details><details><summary>It stops during a backup or a sync (iPhone with Lightning).</summary><p>Generic OTG adapters can freeze the USB link after a few minutes. Unplug and plug in the cable: the app carries on from where it stopped, and what was already done is kept. For long transfers use Apple's Lightning to USB 3 Camera Adapter with its charger.</p></details><details><summary>&quot;The K.O. II did not answer.&quot;</summary><p>Stop the K.O. II (no pattern playing) and try again. If it keeps happening, switch the K.O. II off and on, then reconnect.</p></details><details><summary>The pads don&#x27;t light up when the K.O. II plays.</summary><p>Turn on MIDI clock: code <b>102</b> on the K.O. II. The check is in <b>Device → MIDI clock (pad lights)</b>. Also use the factory channel, code <b>110</b>.</p></details><details><summary>The pads or knobs don&#x27;t play anything.</summary><p>The Live pages for groups A–D use the factory MIDI channel (code <b>110</b>). Chord pages and your own pages use the channel you chose: the sound on the K.O. II must be in keys mode on that channel.</p></details><details><summary>A project or sample did not send.</summary><p>Stop the K.O. II and send again: a project that was replaced is still on the phone as a backup. If the K.O. II memory is full, delete some samples or use <b>Lab → Tools → Reduce size</b>.</p></details><details><summary>A sound plays at a different pitch than on the K.O. II.</summary><p>The Lab plays it as the K.O. II will. If you changed pitch on the K.O. II pad, check <b>Pad settings</b> in the pattern editor.</p></details><details><summary>Something else.</summary><p>Open <b>Device → MIDI / SysEx console → Share log</b> and send the log to us with a line about what happened.</p></details>
+  <p class="contact">Still stuck? Write to me, with the log from <b>Device → MIDI / SysEx console → Share log</b> if you can.<br>
+  <a class="btn" href="../contact/?project=kollab">Write to me <span aria-hidden="true">↗</span></a></p>
+</div></section>
+
+<footer><div class="wrap"><nav><a href="./">KOllab</a><a href="guide.html">Guide</a><a href="../contact/?project=kollab">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">Ko-fi</a><a href="../">gadlele.com</a></nav>KOllab is an independent project, not affiliated with Teenage Engineering. EP-133 and K.O. II are theirs.</div></footer>
+<script data-goatcounter="https://gadlele.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

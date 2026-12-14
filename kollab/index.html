@@ -127,6 +127,8 @@
   .btn { justify-self: start; display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: #1d1e20; text-decoration: none;
          font: 700 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 16px 20px; transition: background .2s; }
   .btn:hover { background: var(--on-dark); }
+  .btn.ghost { background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 1px #45474b; }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--orange); color: var(--orange); }
   footer { padding: 26px clamp(18px, 6vw, 96px) 40px; border-top: 1px solid #333438; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between;
            font: 400 12px/1.6 var(--mono); color: var(--muted-dark); }
   footer a { text-decoration: none; } footer a:hover { color: var(--on-dark); }
@@ -165,7 +167,7 @@
   <h1>K<b>O</b>llab</h1>
   <p class="claim">Make it anywhere. Pour it in at home.</p>
   <p>Compose, shape samples and prepare your projects on your phone, even without the K.O. II. <strong>Plug in when you're back and send it all over.</strong></p>
-  <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span></div>
+  <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span><a class="tag" href="guide.html" style="text-decoration:none">Guide &amp; help →</a></div>
   <div class="scroll"><i aria-hidden="true"></i>Scroll</div>
 </section>
 
@@ -268,12 +270,12 @@
 <section class="end">
   <h2>Coming soon<span>.</span></h2>
   <p>KOllab is being finished for Android and iPhone. Want to know when it is out, or have an idea for it? Write to me.</p>
-  <a class="btn" href="../contact/?project=kollab">Write to me <span aria-hidden="true">↗</span></a>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="../contact/?project=kollab">Write to me <span aria-hidden="true">↗</span></a><a class="btn ghost" href="guide.html">Guide &amp; help <span aria-hidden="true">→</span></a></div>
 </section>
 
 <footer>
   <span>KOllab is an independent project, not affiliated with Teenage Engineering. EP-133 and K.O. II are theirs.</span>
-  <nav><a href="../contact/?project=kollab">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">Ko-fi</a> · <a href="../">gadlele.com</a></nav>
+  <nav><a href="guide.html">Guide</a> · <a href="../contact/?project=kollab">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://ko-fi.com/gadlele" target="_blank" rel="noopener">Ko-fi</a> · <a href="../">gadlele.com</a></nav>
 </footer>
 
 <script>
@@ -336,6 +338,12 @@
   };
   deck.querySelectorAll('.spine').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.i)));
   marks.forEach((m, i) => { m.style.cursor = 'pointer'; m.addEventListener('click', () => goTo(i)); });
+
+  // links from the guide: kollab/#live, #lab, #patterns, #projects, #files, #app open that sheet
+  const tabs = ['live', 'lab', 'patterns', 'projects', 'files', 'app'];
+  const fromHash = () => { const i = tabs.indexOf(location.hash.slice(1)); if (i >= 0) setTimeout(() => goTo(i), 60); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
 
   function tick(now) {
     target = progress();

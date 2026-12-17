@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOllab – a toolbox for the EP-133 K.O. II</title>
-<meta name="description" content="KOllab: a phone app for the Teenage Engineering EP-133 K.O. II. Live controls, a sample lab and a direct USB-C connection. Coming soon to Android and iPhone.">
+<meta name="description" content="KOllab: a phone app for the Teenage Engineering EP-133 K.O. II. Live controls, a sample lab and a direct USB connection. On the App Store for iPhone; Android in testing on Google Play.">
 <meta name="theme-color" content="#1d1e20">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
@@ -127,6 +127,17 @@
   .btn { justify-self: start; display: inline-flex; gap: 12px; align-items: center; background: var(--orange); color: #1d1e20; text-decoration: none;
          font: 700 14px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 16px 20px; transition: background .2s; }
   .btn:hover { background: var(--on-dark); }
+  .badges { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .badges img { height: 52px; display: block; }
+  .badges img.gp { height: 77px; margin: -12.5px -9px; } /* Google's badge has built-in padding */
+  .soon-badge { position: relative; display: block; cursor: default; }
+  .soon-badge img { opacity: .55; }
+  .soon-badge .stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .soon-badge .stamp span { transform: rotate(-8deg); background: var(--orange); color: #1d1e20; font: 700 12px/1 var(--mono); letter-spacing: .12em; padding: 6px 8px; }
+  .soon-badge .tip { position: absolute; left: 50%; bottom: calc(100% + 16px); transform: translate(-50%, 6px); width: 240px; background: var(--on-dark); color: #1d1e20;
+                     font: 400 13px/1.45 var(--sans); padding: 12px 14px; opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s; z-index: 5; }
+  .soon-badge:hover .tip, .soon-badge:focus .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .soon-badge:focus { outline: none; }
   .btn.ghost { background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 1px #45474b; }
   .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--orange); color: var(--orange); }
   footer { padding: 26px clamp(18px, 6vw, 96px) 40px; border-top: 1px solid #333438; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between;
@@ -167,7 +178,7 @@
   <h1>K<b>O</b>llab</h1>
   <p class="claim">Make it anywhere. Pour it in at home.</p>
   <p>Compose, shape samples and prepare your projects on your phone, even without the K.O. II. <strong>Plug in when you're back and send it all over.</strong></p>
-  <div class="tags"><span class="tag hot">Coming soon</span><span class="tag">Android</span><span class="tag">iPhone</span><a class="tag" href="guide.html" style="text-decoration:none">Guide &amp; help →</a></div>
+  <div class="tags"><a class="tag hot" href="https://apps.apple.com/app/id6843927642" style="text-decoration:none">iPhone: App Store ↗</a><span class="tag">Android: in testing</span><a class="tag" href="guide.html" style="text-decoration:none">Guide &amp; help →</a></div>
   <div class="scroll"><i aria-hidden="true"></i>Scroll</div>
 </section>
 
@@ -254,8 +265,8 @@
         <div class="num"><span>06 / 06</span></div>
         <h3>Pay once. Keep it.</h3>
         <p class="lead">One purchase. No subscription, no account, no ads, no tracking. It doesn&#x27;t use the internet: your files stay on your phone.</p>
-        <p class="short">Pay once: no subscription, account, ads or internet. You need an Android phone with USB-C, a data cable and an EP-133 K.O. II.</p>
-        <ul><li>What you need: an Android phone with USB-C, a USB-C data cable (not a charge-only one) and an EP-133 K.O. II (tested with firmware 2.5).</li><li>Made for the EP-133 K.O. II only: it does not work with the EP-40 Riddim or the EP-1320 Medieval.</li><li>Safe by design: a safety copy before every write, a check after.</li><li>Six colour themes, and a MIDI console if you like to see the messages.</li><li>Android first, iPhone later.</li></ul>
+        <p class="short">Pay once: no subscription, account, ads or internet. You need an iPhone or an Android phone, a data cable and an EP-133 K.O. II.</p>
+        <ul><li>What you need: an iPhone (iOS 15 or later) or an Android phone (Android 7 or later), a USB data cable (not a charge-only one) and an EP-133 K.O. II (tested with firmware 2.5). iPhone with Lightning: Apple&#x27;s camera adapter. <a href="guide.html#start">Details</a></li><li>Made for the EP-133 K.O. II only: it does not work with the EP-40 Riddim or the EP-1320 Medieval.</li><li>Safe by design: a safety copy before every write, a check after.</li><li>Six colour themes, and a MIDI console if you like to see the messages.</li><li>On iPhone now; on Android in closed testing.</li></ul>
         <p class="made"><b>Made for</b> musicians who want a tool, not a service.</p>
       </div>
       <div class="art" aria-hidden="true">
@@ -268,8 +279,12 @@
 </section>
 
 <section class="end">
-  <h2>Coming soon<span>.</span></h2>
-  <p>KOllab is being finished for Android and iPhone. Want to know when it is out, or have an idea for it? Write to me.</p>
+  <h2>Get it<span>.</span></h2>
+  <p>KOllab is on the App Store for iPhone. On Android it is in closed testing on Google Play: want to try it? Write to me and I&#x27;ll add you.</p>
+  <div class="badges">
+    <a href="https://apps.apple.com/app/id6843927642" aria-label="Download on the App Store"><img src="assets/appstore.svg" alt="Download on the App Store" height="52"></a>
+    <span class="soon-badge" tabindex="0" aria-describedby="gp-tip" aria-label="Google Play: in testing, coming soon"><img class="gp" src="assets/googleplay.png" alt="Get it on Google Play"><span class="stamp"><span>SOON</span></span><span class="tip" id="gp-tip" role="tooltip">The Android version is in closed testing. Write to me to join the test.</span></span>
+  </div>
   <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="../contact/?project=kollab">Write to me <span aria-hidden="true">↗</span></a><a class="btn ghost" href="guide.html">Guide &amp; help <span aria-hidden="true">→</span></a></div>
 </section>
 

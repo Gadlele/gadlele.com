@@ -130,14 +130,14 @@
   .badges { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .badges img { height: 52px; display: block; }
   .badges img.gp { height: 77px; margin: -12.5px -9px; } /* Google's badge has built-in padding */
-  .soon-badge { position: relative; display: block; cursor: default; }
-  .soon-badge img { opacity: .55; }
-  .soon-badge .stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-  .soon-badge .stamp span { transform: rotate(-8deg); background: var(--orange); color: #1d1e20; font: 700 12px/1 var(--mono); letter-spacing: .12em; padding: 6px 8px; }
+  .soon-badge { position: relative; display: block; cursor: pointer; }
   .soon-badge .tip { position: absolute; left: 50%; bottom: calc(100% + 16px); transform: translate(-50%, 6px); width: 240px; background: var(--on-dark); color: #1d1e20;
                      font: 400 13px/1.45 var(--sans); padding: 12px 14px; opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s; z-index: 5; }
-  .soon-badge:hover .tip, .soon-badge:focus .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .soon-badge .tip::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; }
+  .soon-badge:hover .tip, .soon-badge.open .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .soon-badge .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--on-dark); }
   .soon-badge:focus { outline: none; }
+  @media (max-width: 520px) { .soon-badge .tip { left: 0; transform: translate(0, 6px); } .soon-badge:hover .tip, .soon-badge.open .tip { transform: none; } .soon-badge .tip::after { left: 40px; } }
   .btn.ghost { background: transparent; color: var(--on-dark); box-shadow: inset 0 0 0 1px #45474b; }
   .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--orange); color: var(--orange); }
   footer { padding: 26px clamp(18px, 6vw, 96px) 40px; border-top: 1px solid #333438; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between;
@@ -283,7 +283,7 @@
   <p>KOllab is on the App Store for iPhone. On Android it is in closed testing on Google Play: want to try it? Write to me and I&#x27;ll add you.</p>
   <div class="badges">
     <a href="https://apps.apple.com/app/id6843927642" aria-label="Download on the App Store"><img src="assets/appstore.svg" alt="Download on the App Store" height="52"></a>
-    <span class="soon-badge" tabindex="0" aria-describedby="gp-tip" aria-label="Google Play: in testing, coming soon"><img class="gp" src="assets/googleplay.png" alt="Get it on Google Play"><span class="stamp"><span>SOON</span></span><span class="tip" id="gp-tip" role="tooltip">The Android version is in closed testing. Write to me to join the test.</span></span>
+    <span class="soon-badge" tabindex="0" aria-describedby="gp-tip" role="button" aria-expanded="false" aria-label="Google Play: in testing, coming soon"><img class="gp" src="assets/googleplay.png" alt="Get it on Google Play"><span class="tip" id="gp-tip" role="tooltip">The Android version is in closed testing. Write to me to join the test.</span></span>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="../contact/?project=kollab">Write to me <span aria-hidden="true">↗</span></a><a class="btn ghost" href="guide.html">Guide &amp; help <span aria-hidden="true">→</span></a></div>
 </section>
@@ -353,6 +353,14 @@
   };
   deck.querySelectorAll('.spine').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.i)));
   marks.forEach((m, i) => { m.style.cursor = 'pointer'; m.addEventListener('click', () => goTo(i)); });
+
+  // Google Play badge: the bubble opens on a tap and closes on the next tap anywhere
+  document.querySelectorAll('.soon-badge').forEach(b => {
+    const toggle = open => { b.classList.toggle('open', open); b.setAttribute('aria-expanded', open); };
+    b.addEventListener('click', e => { e.stopPropagation(); toggle(!b.classList.contains('open')); });
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } if (e.key === 'Escape') toggle(false); });
+    document.addEventListener('click', () => toggle(false));
+  });
 
   // links from the guide: kollab/#live, #lab, #patterns, #projects, #files, #app open that sheet
   const tabs = ['live', 'lab', 'patterns', 'projects', 'files', 'app'];
